@@ -1,0 +1,11 @@
+# Duecci Guanti, anteprima nuova home (versione 2, bianco e nero)
+- `index.html`, `assets/stile.css`, `assets/sito.js`: pagina, negozio di prova, animazioni allo scorrimento
+- `assets/scena.js`: scena 3D (three.js r170 in `assets/vendor`)
+- `assets/pelle-*.webp`: pelle vera fotografata in 4K (computer) e 2K (telefono); `macchina-4k.webp`, `legno.webp`: macchina e tavolo; `studio.json`: luci da studio fotografico
+- `assets/oro-rilievo-8k/4k.webp`: decori oro della macchina, disegnati da zero (`sorgenti/oro.py`): il grigio è l'altezza del rilievo
+- `assets/prodotti.json`, `assets/foto/`: prodotti e foto presi dal sito attuale
+- `singer.json`, `shears.json`: copie dei .glb per il link di anteprima, su WordPress non servono
+- `sorgenti/`: script usati per preparare texture, modelli e foto
+Modelli 3D CC BY 4.0: "Singer 15 - Old Sewing Machine" di Pepego, "Tailor's Scissors" di shuvalov.di (Sketchfab), modificati. I loro crediti devono restare visibili sul sito.
+Poly Haven, CC0 (uso commerciale libero): pelle `leather_red_02` (ricolorata), legno `oak_veneer_01`, luci `studio_small_09`.
+Per provarla in locale serve un server (es. `npx serve`), non basta aprire il file.

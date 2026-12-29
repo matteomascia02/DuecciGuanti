@@ -1,0 +1,957 @@
+[
+ {
+  "slug": "thriller-chic",
+  "nome": "Thriller Chic",
+  "prezzo": 210.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "nero",
+   "tabacco",
+   "cuoio",
+   "blu",
+   "bordeaux"
+  ],
+  "testo": "Guanto in pelle nappa con inserti in tulle. Foderato in seta. Cucito interamente a mano. Lunghezza al gomito. Disponibile nella variante nera."
+ },
+ {
+  "slug": "ducaminimo",
+  "nome": "Duca Minimo",
+  "prezzo": 210.0,
+  "genere": "uomo",
+  "linea": "dannunzio",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria con tre nervature sul dorso. Spacchetto sul palmo. Cucitura piquet interna. Lunghezza totale 25 centimetri. Tinta ghiaccio. Cucito interamente a mano."
+ },
+ {
+  "slug": "venturiero",
+  "nome": "Venturiero",
+  "prezzo": 300.0,
+  "genere": "uomo",
+  "linea": "dannunzio",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria con tre nervature sul dorso tipo moschettiere con polsone. Cucito piquet dritto con scolletto tra le dita. Lunghezza totale 38 centimetri. Tinta beige. Cucito interamente a mano."
+ },
+ {
+  "slug": "ariel",
+  "nome": "Ariel",
+  "prezzo": 170.0,
+  "genere": "uomo",
+  "linea": "dannunzio",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria con tre nervature sul dorso. Cucitura piquet interna. Sul palmo, taglio con bottoncino in osso. Lunghezza totale 25 centimetri. Tinta grigio. Cucito interamente a mano."
+ },
+ {
+  "slug": "doctor-grabile",
+  "nome": "Doctor Gabrile",
+  "prezzo": 220.0,
+  "genere": "uomo",
+  "linea": "dannunzio",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria con tre nervature a coppia sul dorso. Cucitura piquet diritta con scolletto tra le dita con filo a tono del palmo. Lunghezza totale 27 centimetri. Tinta cuoio e bianco. Cucito interamente a mano."
+ },
+ {
+  "slug": "vellutina",
+  "nome": "Vellutina",
+  "prezzo": 280.0,
+  "genere": "donna",
+  "linea": "dannunzio",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Pelle suede guanteria con tre nervature e cucitura a catena. Cucitura piquet interna. Lunghezza totale 50 centimetri. Tinta ghiaccio. Cucito interamente a mano."
+ },
+ {
+  "slug": "nerissa",
+  "nome": "Nerissa",
+  "prezzo": 199.0,
+  "genere": "donna",
+  "linea": "dannunzio",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria con tre nervature sul dorso. Cucitura piquet interna. Lunghezza totale 28 centimetri. Tinta ghiaccio. Cucito interamente a mano."
+ },
+ {
+  "slug": "core",
+  "nome": "Coré",
+  "prezzo": 199.0,
+  "genere": "donna",
+  "linea": "dannunzio",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria con tre nervature sul dorso. Cucitura piquet interna. Lunghezza totale 35 centimetri. Tinta “nude”. Cucito interamente a mano."
+ },
+ {
+  "slug": "sirenetta",
+  "nome": "Sirenetta",
+  "prezzo": 280.0,
+  "genere": "donna",
+  "linea": "dannunzio",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Pelle nappa guanteria. Cucitura piquet esterna. Lunghezza totale 60 centimetri. Tinta beige. Cucito interamente a mano."
+ },
+ {
+  "slug": "jackie-2",
+  "nome": "Jackie",
+  "prezzo": 175.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanto in pelle nappa cucito a mano. Lunghezza al gomito."
+ },
+ {
+  "slug": "michela",
+  "nome": "Michela",
+  "prezzo": 30.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Bracciale in pelle nappa bianca con trafori realizzati a mano."
+ },
+ {
+  "slug": "marcel",
+  "nome": "Marcel",
+  "prezzo": 110.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "nero",
+   "giallo",
+   "testa di moro",
+   "cuoio",
+   "blu",
+   "loden"
+  ],
+  "testo": "Guanti in pelle di cervo taglio “work” con nervature sul dorso cucite a mano e cinturino regolabile con un bottone rivestito tutto in pelle di cervo. Cucitura sellaio taglio vivo."
+ },
+ {
+  "slug": "bill",
+  "nome": "Bill",
+  "prezzo": 80.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "nero/cuoio",
+   "testa di moro/cuoio",
+   "blu/cuoio"
+  ],
+  "testo": "Guanti in pelle nappa “touch screen” con dorso in tessuto lana e cinturino regolabile chiusura velcro."
+ },
+ {
+  "slug": "george",
+  "nome": "George",
+  "prezzo": 135.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "020",
+   "021",
+   "022",
+   "023",
+   "024"
+  ],
+  "testo": "Guanti in pelle nappa con infilatura di pelle e filo a contrasto fatto a mano e spacchetto sul palmo."
+ },
+ {
+  "slug": "yves",
+  "nome": "Yves",
+  "prezzo": 100.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "nero/cuoio",
+   "testa di moro/",
+   "cuoio blu/cuoio"
+  ],
+  "testo": "Guanti in pelle nappa con cinturino in vitello stampa struzzo e fibbia galvanica brunita."
+ },
+ {
+  "slug": "steve",
+  "nome": "Steve",
+  "prezzo": 100.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "nero",
+   "marrone"
+  ],
+  "testo": "Guanti in pelle nappa “touch screen” con taglio sull’indice e pattino con velcro sagomato."
+ },
+ {
+  "slug": "will",
+  "nome": "Will",
+  "prezzo": 90.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa con tre nervature ricamate a mano e piccolo cinturino che chiude con bottone rivestito in pelle."
+ },
+ {
+  "slug": "barry",
+  "nome": "Barry",
+  "prezzo": 110.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa con taglio sul dorso e chiusura a alaccio regolabile con due anelli. Elastici sul palmo. Cucitura sellaio taglio vivo."
+ },
+ {
+  "slug": "dandy",
+  "nome": "Dandy",
+  "prezzo": 110.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "004",
+   "006",
+   "010",
+   "013",
+   "015",
+   "017",
+   "099"
+  ],
+  "testo": "Guanto in pelle di cervo cucito a mano. Cinturino con bottone di chiusura rivestito in pelle di cervo. Palmo traforato."
+ },
+ {
+  "slug": "pietro",
+  "nome": "Pietro",
+  "prezzo": 70.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa con impunture sul dorso cucite strock, cucitura del guanto strock esterno, lunghezza corto al polso."
+ },
+ {
+  "slug": "sergio-luigi",
+  "nome": "Sergio Luigi",
+  "prezzo": 75.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanto in pelle nappa con dorso perforato a mano. Corto al polso."
+ },
+ {
+  "slug": "edgar",
+  "nome": "Edgar",
+  "prezzo": 70.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "020",
+   "021",
+   "022",
+   "023",
+   "024"
+  ],
+  "testo": "Guanti in pelle nappa con ricamo realizzato a mano in pelle e filo a contrasto, vaschettina con cinturino a chiusura bottone rivestito in pelle e profilo in pelle a contrasto. Cucitura piquet."
+ },
+ {
+  "slug": "jaki",
+  "nome": "Jaki",
+  "prezzo": 80.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "020",
+   "021",
+   "022",
+   "023",
+   "024"
+  ],
+  "testo": "Guanti in pelle nappa con ricamo realizzato a mano in pelle e filo a contrasto, vaschettina con cinturino a chiusura bottone rivestito in pelle e profilo in pelle a contrasto. Cucitura piquet."
+ },
+ {
+  "slug": "alain",
+  "nome": "Alain",
+  "prezzo": 130.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "020",
+   "021",
+   "022",
+   "023",
+   "024"
+  ],
+  "testo": "Guanti in pelle nappa. Guanteria con ricamo realizzato a mano con pelle e filo a contrasto, vaschettina con cinturino a chiusura velcro e profilo in pelle a contrasto. Cucitura piquet."
+ },
+ {
+  "slug": "gualtiero",
+  "nome": "Gualtiero",
+  "prezzo": 80.0,
+  "genere": "uomo",
+  "linea": "uomo",
+  "taglie": [
+   "8,5",
+   "9",
+   "9,5",
+   "10"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa con impunture sul dorso cucite a mano. Guanto cucito interamente a mano. Corto al polso."
+ },
+ {
+  "slug": "tina",
+  "nome": "Tina",
+  "prezzo": 70.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanto in pelle di nappa, con cucitura sul dorso e orlo fatto a mano."
+ },
+ {
+  "slug": "greta-2",
+  "nome": "Greta",
+  "prezzo": 130.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Guanti in pelle con applicazione sull’orlo color nickel e tre nervature ricamate a mano."
+ },
+ {
+  "slug": "julia",
+  "nome": "Julia",
+  "prezzo": 180.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Guanti in pelle nappa con avambraccio in pelliccia lapin e tre borchie applicate. Elastico piccolo sul palmo."
+ },
+ {
+  "slug": "barbara",
+  "nome": "Barbara",
+  "prezzo": 160.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa con tre nervature cucite a mano ed orlo arricchito da borchie piramidali tinta nickel. Elastico sul palmo."
+ },
+ {
+  "slug": "alessandra",
+  "nome": "Alessandra",
+  "prezzo": 80.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa con tre nervature ricamate a mano."
+ },
+ {
+  "slug": "isabella",
+  "nome": "Isabella",
+  "prezzo": 230.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "nero",
+   "tabacco",
+   "cuoio",
+   "blu",
+   "bordeaux"
+  ],
+  "testo": "Guanto in pelle camoscio con dorso traforato a mano. Lunghezza al gomito."
+ },
+ {
+  "slug": "sophia",
+  "nome": "Sophia",
+  "prezzo": 220.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "nero",
+   "tabacco",
+   "cuoio",
+   "blu",
+   "bordeaux"
+  ],
+  "testo": "Guanto in pelle camoscio con dorso traforato a mano. Lunghezza al gomito."
+ },
+ {
+  "slug": "sharon",
+  "nome": "Sharon",
+  "prezzo": 175.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "nero",
+   "tabacco",
+   "cuoio",
+   "blu",
+   "bordeaux"
+  ],
+  "testo": "Guanto in pelle nappa con palmo in tulle, lunghi al gomito."
+ },
+ {
+  "slug": "penelope",
+  "nome": "Penelope",
+  "prezzo": 100.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [],
+  "testo": "Guanti in pelle nappa con zip a catena metallica sul dorso."
+ },
+ {
+  "slug": "maria",
+  "nome": "Maria",
+  "prezzo": 75.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanto in pelle nappa con dorso traforato a mano ed impunture dell’orlo cucite a mano."
+ },
+ {
+  "slug": "ingrid",
+  "nome": "Ingrid",
+  "prezzo": 60.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "001",
+   "002",
+   "003",
+   "004",
+   "005",
+   "006",
+   "007",
+   "008",
+   "009",
+   "010",
+   "011",
+   "012",
+   "013",
+   "014",
+   "015",
+   "016",
+   "017",
+   "018",
+   "019",
+   "099"
+  ],
+  "testo": "Guanti in pelle nappa senza dita. Dorso in crochet di colore beige ricamato a mano a uncinetto. Cucitura piquet."
+ },
+ {
+  "slug": "selena",
+  "nome": "Selena",
+  "prezzo": 150.0,
+  "genere": "donna",
+  "linea": "donna",
+  "taglie": [
+   "6,5",
+   "7",
+   "7,5",
+   "8"
+  ],
+  "colori": [
+   "Argento",
+   "Oro"
+  ],
+  "testo": "Muffola in pelle nappa metallizzata con gancio metallico, elastici sul polso e cinturino con velcro."
+ }
+]

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Duecci Guanti anteprima</title>
+<meta name="claude:search" content="Anteprima della nuova home di un laboratorio artigiano di guanti in pelle. Scorrendo, una macchina da cucire 3D cuce un guanto, le forbici tagliano la pelle e il guanto finito cambia colore. Sotto ci sono negozio con filtri e carrello di prova, collezione, storia e contatti. Sito web, e-commerce, prototipo in bianco e nero.">
+<meta name="robots" content="noindex">
+<meta name="description" content="Anteprima della nuova home di Duecci Guanti, guanti in pelle fatti a mano a Napoli.">
+<meta property="og:title" content="Duecci Guanti">
+<meta property="og:description" content="Guanti in pelle fatti a mano a Napoli. Anteprima del nuovo sito.">
+<meta property="og:image" content="https://matteomascia02.github.io/DuecciGuanti/assets/anteprima.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/stile.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head><body>
+<a class="salta" href="#negozio">Vai al negozio</a>
+<header id="testa">
+  <a class="logo" href="#home" aria-label="Duecci Guanti, inizio"></a>
+  <nav id="menu" aria-label="Principale"><a href="#storia">Storia</a><a href="#negozio" data-f="donna">Donna</a><a href="#negozio" data-f="uomo">Uomo</a><a href="#negozio" data-f="tutti">Negozio</a><a href="#dannunzio">D’Annunzio</a><a href="#eventi">Eventi</a><a href="#contatti">Contatti</a></nav>
+  <button id="apriCarrello" type="button">Carrello <b id="conta">0</b></button>
+  <button id="apriMenu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main>
+<section id="home" class="film"><div class="palco">
+  <canvas id="scena" aria-label="Animazione 3D: una macchina da cucire d’epoca cuce un guanto in pelle con filo chiaro"></canvas>
+  <div class="eroe"><h1>Guanti in pelle fatti a mano a Napoli</h1><p>Tagliati e cuciti a mano da maestri guantai, in pellami scelti e finiture curate in ogni dettaglio.</p><div class="tasti"><a class="t pieno" href="#negozio" data-f="tutti">Acquista ora</a><a class="t" href="#negozio" data-f="donna">Donna</a><a class="t" href="#negozio" data-f="uomo">Uomo</a></div><p id="carica" role="status">Preparo la macchina da cucire</p></div>
+  <article class="tappa" data-a=".17" data-b=".33"><h2>La pelle</h2><p>Pellami morbidi selezionati, scelti con estrema cura. Dal profumo di nappa che aleggia nella manifattura nasce ogni paio.</p></article>
+  <article class="tappa" data-a=".36" data-b=".54"><h2>Il taglio</h2><p>Le forbici seguono la mano: palmo, dita, pollice. Una perfetta manifattura significa un’impeccabile vestibilità.</p></article>
+  <article class="tappa" data-a=".61" data-b=".81"><h2>La cucitura</h2><p>Tre nervature sul dorso, punto dopo punto, nella tradizione guantaia napoletana. Scorri: la macchina accelera con te.</p></article>
+  <article class="tappa fine" data-a=".9" data-b="2"><h2>Calzare come un guanto</h2><p>Trascina per girarlo, poi scegli pelle e filo.</p><div id="colori" role="group" aria-label="Colore della pelle"></div><a class="t pieno" href="#negozio" data-f="tutti">Scegli i guanti</a></article>
+</div></section>
+
+<section id="negozio" class="fascia"><div class="cap"><h2>Il negozio</h2><div id="filtri" role="group" aria-label="Filtra i guanti"></div></div><div id="griglia"></div><button id="altri" class="t scuro" type="button"></button></section>
+
+<section class="dono fascia"><div><h2>Materiali e finiture</h2><p>Pellami morbidi selezionati, fodere confortevoli e cuciture eseguite a mano nella tradizione guantaia napoletana. Ogni paio nasce per durare, con la cura sartoriale di un accessorio fatto per la persona.</p></div><div><h2>Un regalo che dura</h2><p>Un paio di guanti fatti a mano a Napoli è un pensiero personale, scelto per taglia, colore e carattere. Scopri i modelli donna e uomo e trova quello giusto da regalare.</p></div></section>
+
+<section id="dannunzio" class="fascia"><div class="due"><div><blockquote>Ella teneva il braccio destro abbandonato lungo la veste, reggendo nella mano il ventaglio e i guanti.<cite>Il piacere</cite></blockquote></div><div><h2>Gabriele d’Annunzio ispira l’Arte Guantaia</h2><p>Da un piacevole incontro tra il presidente della Fondazione “Il Vittoriale degli Italiani” Giordano Bruno Guerri e la guantaia Simona Colonna, guida della manifattura artigiana Duecci Guanti, è nata l’idea di celebrare colui che è stato ed è maestro indiscusso in eleganza.</p><p>Ogni esemplare è numerato e corredato dal certificato d’autenticità. Su richiesta si può personalizzare con le iniziali.</p></div></div>
+<dl class="cifre"><div><dt>modelli donna</dt><dd>5</dd></div><div><dt>modelli uomo</dt><dd>4</dd></div><div><dt>paia per ogni modello</dt><dd>50</dd></div></dl>
+<div id="nastro" class="nastro" tabindex="0" aria-label="Modelli della collezione"></div><a class="t" href="#negozio" data-f="dannunzio">Vedi la collezione nel negozio</a></section>
+
+<section id="eventi" class="fascia"><h2>The World of Duecci</h2><div class="mondo">
+<article><img src="assets/foto/bocelli.webp" alt="Andrea Bocelli al Teatro San Carlo" loading="lazy"><h3>Andrea Bocelli, Teatro San Carlo</h3><p>Un ringraziamento di cuore ad Andrea e Veronica Bocelli per aver apprezzato “Venturiero” e “Piuchebella”. Per l’occasione abbiamo realizzato una versione esclusiva “Total White” del modello “Doctor Gabrile”, che il Maestro indosserà durante le sue performances.</p></article>
+<article><img src="assets/foto/thriller-chic.webp" alt="Lady Marina di Guardo con i guanti Thriller Chic" loading="lazy"><h3>Lady Marina di Guardo, La Memoria dei Corpi</h3><p>I guanti Thriller Chic: nappa con inserti in tulle, foderati in seta, lunghi al gomito, cuciti interamente a mano.</p><button class="t scuro" type="button" data-p="thriller-chic">Vedi Thriller Chic</button></article>
+<article><img src="assets/foto/milano.webp" alt="Auto d’epoca all’evento D’Annunzio Libri e Motori" loading="lazy"><h3>D’Annunzio, libri e motori</h3><p>Milano, 8 marzo 2018: venticinque gioielli d’epoca e, per ogni gentleman driver, un paio di guanti da guida realizzati in esclusiva dalla nostra manifattura.</p></article></div></section>
+
+<section id="storia" class="fascia grigio"><div class="due"><div><h2>Quattro generazioni di guantai</h2><p>Eccellenza: questo è l’imprescindibile mantra che ha sempre contraddistinto la nostra manifattura fin dalla sua nascita.</p><p>Nel tempo la manifattura ha collaborato con griffe internazionali come Brunello Cucinelli, Gianni Versace, Alberta Ferretti, Moschino e Dsquared2.</p><img src="assets/foto/storia.webp" alt="Ritratto con lunghi guanti in pelle nera Duecci" loading="lazy"></div>
+<div class="linea"><svg viewBox="0 0 60 1000" preserveAspectRatio="none" aria-hidden="true"><path id="filo" pathLength="1000" d="M30 0C-10 120 70 200 30 330S-8 560 30 660S66 880 30 1000"/></svg><ol><li><b>Anni ’30</b>Il bisnonno Antonio costruisce le fondamenta, quando il guanto è un accessorio indispensabile.</li><li><b>1950</b>Il timone passa al nonno Giovanni.</li><li><b>1975</b>Papà Antonio dà vita alla “Duecci di Antonio Colonna”: “due” per le due figlie, “cci” per la famiglia.</li><li><b>2008</b>Nasce la “Duecci di Simona Colonna”, nel solco della grande tradizione guantaia napoletana.</li></ol></div></div></section>
+
+<section id="contatti" class="fascia"><div class="due"><div><h2>Vieni a trovarci</h2><address>Duecci di Simona Colonna<br>Vico Tirone, 9<br>80145 Napoli</address><p><a href="tel:+390817424242">+39 081 7424242</a><br><a href="mailto:info@duecciguanti.it">info@duecciguanti.it</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=Vico+Tirone+9+80145+Napoli">Apri la mappa</a></p></div>
+<form id="modulo"><label for="c-nome">Il tuo nome<input id="c-nome" required autocomplete="name"></label><label for="c-mail">La tua email<input id="c-mail" type="email" required autocomplete="email"></label><label for="c-ogg" class="l">Oggetto<input id="c-ogg"></label><label for="c-msg" class="l">Il tuo messaggio<textarea id="c-msg" rows="5" required></textarea></label><label for="c-ok" class="l spunta"><input id="c-ok" type="checkbox" required>Dichiaro di aver preso visione della privacy policy</label><button class="t scuro" type="submit">Invia</button><p id="esito" role="status"></p></form></div></section>
+</main>
+<footer class="fascia nero"><p class="logo" role="img" aria-label="Duecci Guanti"></p><p>Duecci di Simona Colonna, Vico Tirone 9, 80145 Napoli. P.I. 06073811215, REA NA-796577</p><p>Spedizione corriere 10 €. Bonifico e PayPal. Resi: contatta il negozio.</p><p class="link"><a href="https://www.instagram.com/dueccigloves/">Instagram</a><a href="https://facebook.com/duecciguanti">Facebook</a><a href="https://www.youtube.com/watch?v=O-sqjd3R2U4">YouTube</a><a href="https://www.linkedin.com/in/simona-colonna-0329487a/">LinkedIn</a><a href="https://www.duecciguanti.com/privacy-policy/">Privacy Policy</a><a href="https://www.duecciguanti.com/cookie-policy/">Cookie Policy</a></p>
+<details><summary>Crediti 3D</summary><p>“Singer 15 - Old Sewing Machine” di <a href="https://sketchfab.com/3d-models/singer-15-old-sewing-machine-65e18a7f558c42b28cf090858071b744">Pepego</a> e “Tailor's Scissors” di <a href="https://sketchfab.com/3d-models/tailors-scissors-2318ed5e22a2420a9ddaa914333f8fbf">shuvalov.di</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, modificati. Foto della pelle, legno e luci da studio: Poly Haven, CC0.</p></details></footer>
+<dialog id="scheda" aria-labelledby="s-nome"></dialog>
+<dialog id="carrello" aria-labelledby="k-t"></dialog>
+<script type="module" src="assets/sito.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

@@ -1,0 +1,6 @@
+import{NodeIO}from'@gltf-transform/core';import{ALL_EXTENSIONS,EXTTextureWebP}from'@gltf-transform/extensions';import{quantize,prune,dedup,weld}from'@gltf-transform/functions';import fs from'fs';import{execFileSync as x}from'child_process';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);
+for(const[n,ov]of[['singer',{0:'ext/addonsB.png',1:'ext/addonsO.png',12:'ext/main4k.png',13:'ext/mainORM.png',18:'ext/rotB.png',19:'ext/rotO.png',24:'ext/needleB.png',25:'ext/needleO.png',27:'ext/circleB.png',28:'ext/circleO.png'}],['shears',{0:'ext/shears0n.png'}]]){
+ const d=await io.read(`glb/${n}.glb`);d.createExtension(EXTTextureWebP).setRequired(true);
+ const T=d.getRoot().listTextures();let i=0;for(const t of T){const f=ov[i]||`ext/${n}${i}.`+(t.getMimeType().slice(6));const o=`ext/o.webp`;x('python3',['-c',`from PIL import Image;Image.open('${f}').convert('RGB').resize((min(2048,Image.open('${f}').width),)*2).save('${o}',quality=88,method=6)`]);t.setImage(new Uint8Array(fs.readFileSync(o))).setMimeType('image/webp');i++}
+ await d.transform(prune(),dedup(),weld(),quantize({quantizePosition:16,quantizeTexcoord:14}));const b=await io.writeBinary(d);fs.writeFileSync(`site/assets/${n}.glb`,b);fs.writeFileSync(`site/assets/${n}.json`,JSON.stringify(Buffer.from(b).toString('base64')))}
