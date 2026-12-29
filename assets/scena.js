@@ -239,7 +239,7 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
   let W = 0, H = 0, t = 0, tv = 0, spinta = 0, vis = true, gira = 0, prima = 0, pronto = false, PIATTA = false, qualita = 1, media = .016, prova0 = Infinity, fuoco = 1, apre = 1, arrivo = 1, mx = 0, my = 0, px_ = 0, py_ = 0;
   const wide = () => cl((W / H - .7) / .8); // 0 telefono, 1 desktop
   const due = guanto.clone(); S.add(due); const pR2 = due.children[4], pB2 = due.children[5];
-  const filoD = filo.clone(); filoD.transparent = true; pR2.material = filoD;
+  const filoD = filo.clone(); filoD.transparent = true; pR2.material = filoD; pR2.instanceMatrix = pR.instanceMatrix; pB2.instanceMatrix = pB.instanceMatrix;
   const N = riga.length, cum = [0]; for (let i = 1; i < N; i++) cum.push(cum[i - 1] + (hypot(riga[i][0] - riga[i - 1][0], riga[i][1] - riga[i - 1][1]) > .0034 ? 7 : 1)); const PASSI = cum[N - 1] + 1;
   const dove = s => { let i = 0, h = N - 1; while (i < h) { const m = (i + h + 1) >> 1; cum[m] <= s ? i = m : h = m - 1; } const d = i < N - 1 ? cum[i + 1] - cum[i] : 1, f = cl((s - cum[i]) / d), P = riga[i], Q = riga[min(i + 1, N - 1)], sal = d > 1, a = sal ? ss(.12, .88, f) : ss(.45, .95, f);
     return { x: mix(P[0], Q[0], a), y: mix(P[1], Q[1], a), su: sal ? sin(f * PI) * .0025 : 0, alzo: sal || i == N - 1 ? 1 : .5 + .5 * cos(f * 2 * PI), giro: i + (sal ? 0 : f), fatti: min(N, i + (f > .5 || sal ? 1 : 0)) }; };
@@ -292,7 +292,7 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
     pel1.visible = taglio < 1; pel2.visible = !pel1.visible; tubo.visible = taglio > 0 && taglio < 1; tubo.geometry.setDrawRange(0, Math.floor(nT * taglio / 30) * 30);
     /* il primo guanto: cucito all'apertura, poi scivola via e resta posato sul tavolo */
     { const u = ss(.042, .135, t), torna = ss(.9, 2.6, riposo), a = sotto_(A); if (torna > 0) a.lerp(sotto_(dove(0)), torna); filoD.opacity = riposo > 0 ? 1 - ss(.2, 1.1, riposo) : ss(0, .5, sA); due.visible = m2 < .25;
-      lungo(u, due.position, a, V(a.x + .015, a.y + .014, a.z + .075), V(.13, yP + .062, .29), POSATO); due.quaternion.copy(Q0).slerp(QP, ss(.3, 1, u)); pR2.count = A.fatti; pB2.count = 0; due.scale.setScalar(1); }
+      lungo(u, due.position, a, V(a.x + .015, a.y + .014, a.z + .075), V(.13, yP + .062, .29), POSATO); due.quaternion.copy(Q0).slerp(QP, ss(.3, 1, u)); pR2.count = max(A.fatti, Math.round(N * ss(.042, .066, t))); pB2.count = 0; due.scale.setScalar(1); }
     /* il secondo: tagliato, portato sotto l'ago, cucito e sollevato */
     guanto.visible = taglio >= 1; gonfio.value = .12 * max(1 - ss(.07, .13, t), m1);
     lungo(m1, guanto.position, pHide, V(pHide.x + .05, yP + .085, pHide.z + .06), V(pMac.x - .05, yP + .03, pMac.z + .09), pMac);
