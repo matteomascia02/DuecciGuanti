@@ -124,30 +124,28 @@ def mano(c,s):
     put(BED,[np.array([P(*q) for q in((-.28,.24),(-.10,.33),(.08,.33),(.28,.25),(.27,-.06),(.20,-.34),(.27,-.62),(-.27,-.62),(-.20,-.34),(-.28,-.05))])],s*.12,1,[(np.array([P(x,.16),P(x*.8,-.2)]),s*.022,.7) for x in(-.13,0,.13)]+[(np.array([P(-.3,-.36),P(.3,-.36)]),s*.022,.7),(np.array([P(-.3,-.53),P(.3,-.53)]),s*.015,.5)],gap=0)
 mano((C[0],C[1]+.0015),.0245)
 # ---------- braccio
-yb=1.1425;xp=.170;w2,h2=.0555,.0165
+yb=1.1368;xp=.166;w2,h2=.0470,.0122
 def bracc(m,fx):
     e=fx(xp+w2)
-    foglia(ARM,(e,yb+.009),(.25 if m==1 else pi-.25),.026,.0040,.5*m,5,.85);foglia(ARM,(e,yb-.009),(-.25 if m==1 else pi+.25),.026,.0040,-.5*m,5,.85)
-    voluta(ARM,(e+m*.0125,yb),.0110,1,m=m,w=.0019);voluta(ARM,(e+m*.0325,yb),.0090,-1,m=m,w=.0016)
-    for a in(-.5,0,.5): foglia(ARM,(e+m*.0415,yb),(a if m==1 else pi-a),.016 if a else .021,.0028,-a*.7*m,4,.85)
-    fiore(ARM,(e+m*.042,yb),.0038,8)
-bracc(-1,lambda x:2*xp-x)
+    foglia(ARM,(e,yb+.0062),(.12 if m==1 else pi-.12),.0185,.0031,.5*m,5,.85);foglia(ARM,(e,yb-.0062),(-.12 if m==1 else pi+.12),.0185,.0031,-.5*m,5,.85)
+    voluta(ARM,(e+m*.0100,yb),.0080,1,m=m,w=.0016);voluta(ARM,(e+m*.0250,yb),.0066,-1,m=m,w=.0013)
+    for a in(-.5,0,.5): foglia(ARM,(e+m*.0318,yb),(a if m==1 else pi-a),.0125 if a else .017,.0024,-a*.7*m,4,.85)
+    fiore(ARM,(e+m*.0322,yb),.0031,8)
+bracc(-1,lambda x:2*xp-x);bracc(1,lambda x:x)
 rq=lambda a,b,q:arro(xp-a,yb-b,xp+a,yb+b,q)
 H_=H
-put(ARM,[rq(w2,h2,.004)],.0009,.30,base=.6)
-linea(ARM,rq(w2-.0008,h2-.0008,.0036),.0016,.95);perle(ARM,rq(w2-.0030,h2-.0030,.0022),.0026,.00085,.8);linea(ARM,rq(w2-.0050,h2-.0050,.001),.0007,.7)
+put(ARM,[rq(w2,h2,.0032)],.0009,.30,base=.6)
+linea(ARM,rq(w2-.0008,h2-.0008,.0028),.0014,.95);perle(ARM,rq(w2-.0025,h2-.0025,.0016),.0021,.0007,.8);linea(ARM,rq(w2-.0039,h2-.0039,.0008),.0006,.7)
 # fondo della targa: nero, cosi' le lettere d'oro staccano
-q=ARM.p(rq(w2-.0055,h2-.0055,.0006));H[int(q[:,1].min()):int(q[:,1].max()),int(q[:,0].min()):int(q[:,0].max())]=0
-testo(ARM,'DUECCI',(xp,yb),.0142,BOD,.0042,1)
+q=ARM.p(rq(w2-.0043,h2-.0043,.0006));H[int(q[:,1].min()):int(q[:,1].max()),int(q[:,0].min()):int(q[:,0].max())]=0
+testo(ARM,'DUECCI',(xp,yb),.0106,BOD,.0044,1)
 # medaglione della spalla
-c=(.318,1.146)
+c=(.318,1.1405)
 for i in range(20): foglia(ARM,(c[0]+.0145*cos(2*pi*i/20),c[1]+.0145*sin(2*pi*i/20)),2*pi*i/20,.0135 if i%2 else .0105,.0024,.25,3,.85)
 O=lambda q:cerchio(c,q,120)
 linea(ARM,np.vstack([O(.0165),O(.0165)[:2]]),.0017,.95);perle(ARM,np.vstack([O(.0143),O(.0143)[:1]]),.0024,.0008,.8);fiore(ARM,c,.0120,12)
-for m,x in((1,xp+w2),):
-    foglia(ARM,(x,yb+.009),.25,.024,.0038,.5,5,.85);foglia(ARM,(x,yb-.009),-.25,.024,.0038,-.5,5,.85);voluta(ARM,(x+.0125,yb),.0110,1,w=.0019);voluta(ARM,(x+.0325,yb+.001),.0085,-1,w=.0016)
 # base della colonna
-b=(.324,.968)
+b=(.322,.9765)
 for m in(1,-1):
     voluta(ARM,(b[0]+m*.0135,b[1]+.002),.0088,1,m=m,w=.0016);foglia(ARM,(b[0]+m*.022,b[1]-.004),(0.1 if m==1 else pi-.1),.013,.0028,.5*m,4,.85)
 for a,l in((0,.026),(.55,.021),(-.55,.021)): foglia(ARM,(b[0],b[1]),pi/2+a,l,.0036,-a*.5,5,.9)

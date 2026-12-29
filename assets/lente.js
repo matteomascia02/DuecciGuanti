@@ -35,7 +35,7 @@ void main() {
   vec3 N = normalize(cross(abs(a.z) < abs(a2.z) ? a : a2, abs(b.z) < abs(b2.z) ? b : b2));
   float g = ign(gl_FragCoord.xy) * 6.2831853, occ = 0., raggio = .055, rs = min(raggio * pro[1][1] * .5 / -P.z, .16);
   for (int i = 0; i < ${leggero ? 8 : 14}; i++) { float r = (float(i) + .5) / ${leggero ? 8 : 14}., k = float(i) * 2.3999632 + g; vec2 q = u + vec2(cos(k) * px.x / px.y, sin(k)) * r * rs; vec3 v = pos(q) - P; float l = length(v); occ += max(0., dot(N, v / max(l, 1e-5)) - .12) * smoothstep(raggio * 1.4, raggio * .3, l); }
-  gl_FragColor = vec4(clamp(1. - occ * ${leggero ? '.2' : '.115'}, 0., 1.), -P.z, 0., 1.);
+  gl_FragColor = vec4(clamp(1. - occ * ${leggero ? '.25' : '.145'}, 0., 1.), -P.z, 0., 1.);
 }` });
   const T = leggero ? 22 : 56;
   const finale = new THREE.ShaderMaterial({ uniforms: U, vertexShader: vert, depthTest: false, depthWrite: false, blending: THREE.NoBlending, fragmentShader: comune + `
@@ -49,7 +49,7 @@ void main() {
     float w = smoothstep(r - .12, r + .12, cs); somma += mix(somma / tot, s, w); tot++;
     alone += max(texture2D(tA, u + o * .028).rgb - 1.1, 0.) * (1. - r); }
   C = somma / tot; vec3 c = C.a > .001 ? C.rgb / C.a : vec3(0.);
-  c *= mix(vec3(1.), mix(vec3(.30, .26, .23), vec3(1.), occ), .85); c += min(alone / ${T}., .5) * .32 * step(.02, C.a);
+  c *= mix(vec3(1.), mix(vec3(.30, .26, .23), vec3(1.), occ), .95); c += min(alone / ${T}., .5) * .32 * step(.02, C.a);
   gl_FragColor = vec4(c, 1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

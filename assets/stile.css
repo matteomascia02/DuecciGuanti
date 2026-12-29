@@ -21,9 +21,9 @@ p{margin:14px 0;max-width:62ch}img{display:block;max-width:100%}a{color:inherit}
 .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 62% 42%,#fdfbf6 30%,#efe9dc)}
 #apri{position:fixed;inset:0;z-index:50;display:grid;place-content:center;background:var(--bianco);animation:via .6s 16s forwards}#apri[hidden]{display:none}@keyframes via{to{opacity:0;visibility:hidden}}
 .marchio{display:flex;gap:calc(min(84vw,1240px)*.051);width:min(84vw,1240px);transform-origin:0 0}.marchio svg{display:block;flex:none;width:calc(var(--l)*100%);overflow:visible}
-.marchio path{fill:var(--nero);fill-rule:evenodd;fill-opacity:0;stroke:var(--nero);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:traccia 1.25s cubic-bezier(.6,0,.2,1) calc(var(--i)*65ms) forwards;transition:fill-opacity .55s}.marchio path.pieno{fill-opacity:1}@keyframes traccia{to{stroke-dashoffset:0}}
+.marchio path{fill:var(--nero);fill-rule:evenodd;fill-opacity:0;stroke:var(--nero);stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;animation:traccia .7s cubic-bezier(.5,0,.2,1) calc(var(--i)*30ms) forwards;transition:fill-opacity .3s}.marchio path.pieno{fill-opacity:1}@keyframes traccia{to{stroke-dashoffset:0}}
 .attesa{overflow:hidden}.attesa #testa .logo{opacity:0}
-#apri.esce{background:#0000;pointer-events:none;transition:background .9s .1s}#apri.esce .marchio{transition:transform 1s cubic-bezier(.7,0,.15,1),opacity .5s .1s}
+#apri.esce{background:#0000;pointer-events:none;transition:background .7s}#apri.esce .marchio{transition:transform .72s cubic-bezier(.6,0,.15,1),opacity .4s;will-change:transform}
 .eroe{transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:860px){.marchio{flex-direction:column;align-items:center;gap:26px;width:78vw}.marchio svg{width:100%}}
 @media(prefers-reduced-motion:reduce){.marchio path{animation:none;stroke-dashoffset:0;fill-opacity:1}}
@@ -32,7 +32,7 @@ p{margin:14px 0;max-width:62ch}img{display:block;max-width:100%}a{color:inherit}
 @media(max-aspect-ratio:1/1){#posa img{left:50%;top:24%}}
 #scena{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .45s;touch-action:pan-y}#scena.ok{opacity:1}
 .eroe{position:absolute;left:var(--lat);top:50%;translate:0 -50%;width:min(41vw,600px)}.eroe p{font-size:18px;max-width:42ch}
-.tasti{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}#carica{font-size:15px;min-height:1lh}
+.tasti{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tasti .t:not(.pieno){background:var(--carta)}.tasti .t:hover{background:var(--nero);color:#fff}.tasti .t.pieno:hover{background:var(--carta);color:var(--nero)}#carica{font-size:15px;min-height:1lh;width:fit-content;padding:4px 10px;margin-left:-10px;background:color-mix(in srgb,var(--carta) 82%,transparent)}#carica:empty{background:none}
 .tappa{position:absolute;left:var(--lat);bottom:9vh;width:min(400px,38vw);background:var(--carta);color:var(--nero);padding:28px 30px 20px;visibility:hidden;opacity:0;transform:translateY(26px);transition:opacity .45s,transform .45s,visibility .45s}
 .tappa.su{visibility:visible;opacity:1;transform:none}.tappa p{margin:12px 0}
 
