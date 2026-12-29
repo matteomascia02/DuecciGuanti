@@ -2,7 +2,6 @@
 - `index.html`, `assets/stile.css`, `assets/sito.js`: pagina, negozio di prova, animazioni allo scorrimento
 - `assets/scena.js`: scena 3D (three.js r170 in `assets/vendor`)
 - `assets/lente.js`: ombre morbide, sfocatura e resa fotografica. Il logo dell'apertura è nella pagina (`sorgenti/logo.py`)
-- `assets/lente.js`: ombre morbide, sfocatura e resa fotografica. Il logo dell'apertura è nella pagina (`sorgenti/logo.py`)
 - `assets/pelle-*.webp`: pelle vera fotografata in 4K (computer) e 2K (telefono); `macchina-4k.webp`, `legno.webp`: macchina e tavolo; `studio.json`: luci da studio fotografico
 - `assets/oro-rilievo-8k/4k.webp`: decori oro della macchina, disegnati da zero (`sorgenti/oro.py`): il grigio è l'altezza del rilievo
 - `assets/macchina-computer/tavoletta/telefono.webp`: immagine della macchina di riserva, mostrata se il 3D tarda o non parte (`sorgenti/posa.mjs`). Va rifatta se cambia l'inquadratura iniziale
