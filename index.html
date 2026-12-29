@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title>Duecci Guanti anteprima</title>
-<meta name="claude:search" content="Anteprima della nuova home di un laboratorio artigiano di guanti in pelle. Scorrendo, una macchina da cucire 3D cuce un guanto, le forbici tagliano la pelle e il guanto finito cambia colore. Sotto ci sono negozio con filtri e carrello di prova, collezione, storia e contatti. Sito web, e-commerce, prototipo in bianco e nero.">
+<meta name="claude:search" content="Anteprima della nuova home di un laboratorio artigiano di guanti in pelle. Scorrendo, una macchina da cucire 3D cuce un guanto, le forbici tagliano la pelle e il guanto nero finito gira lentamente. Sotto ci sono negozio con filtri e carrello di prova, collezione, storia e contatti. Sito web, e-commerce, prototipo in bianco e nero.">
 <meta name="robots" content="noindex">
 <meta name="description" content="Anteprima della nuova home di Duecci Guanti, guanti in pelle fatti a mano a Napoli.">
 <meta property="og:title" content="Duecci Guanti">
 <meta property="og:description" content="Guanti in pelle fatti a mano a Napoli. Anteprima del nuovo sito.">
 <meta property="og:image" content="https://matteomascia02.github.io/DuecciGuanti/assets/anteprima.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Ctext x='16' y='24' font-family='Didot,Bodoni 72,serif' font-size='24' text-anchor='middle' fill='%23fff'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Instrument+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="assets/stile.css">
+<link rel="preload" as="image" href="assets/macchina-telefono.webp" media="(max-aspect-ratio:1/1)"><link rel="preload" as="image" href="assets/macchina-computer.webp" media="(min-aspect-ratio:1501/1000)">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<link rel="modulepreload" href="assets/sito.js"><link rel="modulepreload" href="assets/scena.js"><link rel="modulepreload" href="assets/vendor/three.module.min.js"><link rel="modulepreload" href="assets/vendor/loaders/GLTFLoader.js"><link rel="modulepreload" href="assets/vendor/loaders/RGBELoader.js"><link rel="modulepreload" href="assets/vendor/utils/BufferGeometryUtils.js">
 </head><body>
 <a class="salta" href="#negozio">Vai al negozio</a>
 <header id="testa">
@@ -20,12 +23,13 @@
 </header>
 <main>
 <section id="home" class="film"><div class="palco">
+  <picture id="posa"><source media="(max-aspect-ratio:1/1)" srcset="assets/macchina-telefono.webp"><source media="(max-aspect-ratio:3/2)" srcset="assets/macchina-tavoletta.webp"><img src="assets/macchina-computer.webp" alt="" fetchpriority="high" decoding="sync"></picture>
   <canvas id="scena" aria-label="Animazione 3D: una macchina da cucire d’epoca cuce un guanto in pelle con filo chiaro"></canvas>
-  <div class="eroe"><h1>Guanti in pelle fatti a mano a Napoli</h1><p>Tagliati e cuciti a mano da maestri guantai, in pellami scelti e finiture curate in ogni dettaglio.</p><div class="tasti"><a class="t pieno" href="#negozio" data-f="tutti">Acquista ora</a><a class="t" href="#negozio" data-f="donna">Donna</a><a class="t" href="#negozio" data-f="uomo">Uomo</a></div><p id="carica" role="status">Preparo la macchina da cucire</p></div>
+  <div id="barra"></div>
+  <div class="eroe"><h1>Guanti in pelle fatti a mano a Napoli</h1><p>Tagliati e cuciti a mano da maestri guantai, in pellami scelti e finiture curate in ogni dettaglio.</p><div class="tasti"><a class="t pieno" href="#negozio" data-f="tutti">Acquista ora</a><a class="t" href="#negozio" data-f="donna">Donna</a><a class="t" href="#negozio" data-f="uomo">Uomo</a></div><p id="carica" role="status"></p></div>
   <article class="tappa" data-a=".17" data-b=".33"><h2>La pelle</h2><p>Pellami morbidi selezionati, scelti con estrema cura. Dal profumo di nappa che aleggia nella manifattura nasce ogni paio.</p></article>
   <article class="tappa" data-a=".36" data-b=".54"><h2>Il taglio</h2><p>Le forbici seguono la mano: palmo, dita, pollice. Una perfetta manifattura significa un’impeccabile vestibilità.</p></article>
   <article class="tappa" data-a=".61" data-b=".81"><h2>La cucitura</h2><p>Tre nervature sul dorso, punto dopo punto, nella tradizione guantaia napoletana. Scorri: la macchina accelera con te.</p></article>
-  <article class="tappa fine" data-a=".9" data-b="2"><h2>Calzare come un guanto</h2><p>Trascina per girarlo, poi scegli pelle e filo.</p><div id="colori" role="group" aria-label="Colore della pelle"></div><a class="t pieno" href="#negozio" data-f="tutti">Scegli i guanti</a></article>
 </div></section>
 
 <section id="negozio" class="fascia"><div class="cap"><h2>Il negozio</h2><div id="filtri" role="group" aria-label="Filtra i guanti"></div></div><div id="griglia"></div><button id="altri" class="t scuro" type="button"></button></section>

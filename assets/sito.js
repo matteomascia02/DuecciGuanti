@@ -47,12 +47,8 @@ function scorri() {
   $('#testa').classList.toggle('chiara', p > .025 && p < .84 || r.bottom < 90); const f = filo.getBoundingClientRect(); filo.style.strokeDashoffset = ridotto ? 0 : 1000 * (1 - Math.min(1, Math.max(0, (innerHeight * .72 - f.top) / f.height)));
 }
 addEventListener('scroll', scorri, { passive: true }); addEventListener('resize', () => { scorri(); S && ridotto && S.disegna(); }); scorri();
-const COL = [['Cuoio', '#83502f', '#e9e2d4'], ['Nero', '#1b1b1d', '#e9e2d4'], ['Bianco', '#e8e0d2', '#cdbfa8'], ['Tabacco', '#4a3021', '#c9a878'], ['Blu', '#1c2740', '#e9e2d4']];
-$('#colori').innerHTML = COL.map(([n, c, f], i) => `<button type="button" aria-pressed="${!i}" style="--c:${c};--f:${f}"><i></i>${n}</button>`).join('');
-$$('#colori button').forEach((b, i) => b.onclick = () => { $$('#colori button').forEach(x => x.ariaPressed = String(x == b)); S?.colore(COL[i][1], COL[i][2]); });
 try {
-  S = await creaScena({ canvas: $('#scena'), base: 'assets/', est: '.json', /* su WordPress: '.glb', più leggero */ ridotto, onProgress: p => $('#carica').textContent = `Preparo la macchina da cucire: ${Math.round(p * 100)}%` });
-  window.duecciScena = S; $('#scena').classList.add('ok'); $('#carica').textContent = innerWidth > 860 ? 'Scorri per far partire il lavoro' : ''; S.progress(Math.max(0, scorso));
+  S = await creaScena({ canvas: $('#scena'), base: 'assets/', est: '.json', /* su WordPress: '.glb', più leggero */ ridotto, onProgress: p => { const b = $('#barra'); b.style.scale = `${p} 1`; b.style.opacity = scorso > .01 ? 1 : 0; } });
+  window.duecciScena = S; $('#barra').remove(); $('#scena').classList.add('ok'); $('#posa').classList.add('via'); setTimeout(() => $('#posa').remove(), 1200); $('#carica').textContent = innerWidth > 860 ? 'Scorri per far partire il lavoro' : ''; S.progress(Math.max(0, scorso));
   new IntersectionObserver(([e]) => S.visibile(e.isIntersecting && !document.hidden)).observe($('.palco')); document.addEventListener('visibilitychange', () => S.visibile(!document.hidden && film.getBoundingClientRect().bottom > 0));
-  let x0 = null; const c = $('#scena'); c.onpointerdown = e => { x0 = e.clientX; S.tieni(1); c.setPointerCapture(e.pointerId); }; c.onpointermove = e => { if (x0 != null) { S.ruota((e.clientX - x0) * .008); x0 = e.clientX; } }; c.onpointerup = c.onpointercancel = () => { x0 = null; S.tieni(0); };
-} catch (err) { console.warn(err); $('#carica').textContent = 'L’animazione 3D non è disponibile su questo dispositivo.'; }
+} catch (err) { console.warn(err); $('#barra').remove(); $('#carica').textContent = 'L’animazione 3D non è disponibile su questo dispositivo.'; }

@@ -1,5 +1,5 @@
 // Scena 3D della home: macchina da cucire, taglio della pelle, cucitura e guanto finito.
-// Uso: const s = await creaScena({canvas, base, onProgress}); s.progress(0..1); s.colore('#hex','#filo')
+// Uso: const s = await creaScena({canvas, base, onProgress}); s.progress(0..1)
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 import { toCreasedNormals } from './vendor/utils/BufferGeometryUtils.js';
@@ -97,11 +97,11 @@ function contorno(sd, n = 900) { // percorre sd=0 partendo dal polsino, in senso
 /* Decori oro in rilievo: disegnati a parte in altissima risoluzione (oro.py) e proiettati sulla macchina.
    L'altezza del disegno dà spessore vero (parallasse), bordi smussati che prendono luce e patina negli incavi. */
 function decoriOro(m, tO) {
-  const px = tO.image.width;
+  const uPx = tO.userData.px = { value: tO.image.width };
   m.onBeforeCompile = s => {
-    s.uniforms.tO = { value: tO };
+    s.uniforms.tO = { value: tO }; s.uniforms.uPx = uPx;
     s.vertexShader = 'varying vec3 vOp, vOn;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvOp = position; vOn = normal;');
-    s.fragmentShader = `uniform sampler2D tO; varying vec3 vOp, vOn; float oroM = 0., oroZ = 0.;
+    s.fragmentShader = `uniform sampler2D tO; uniform float uPx; varying vec3 vOp, vOn; float oroM = 0., oroZ = 0.;
 float gr(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 float grana(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(gr(i), gr(i + vec3(1,0,0)), f.x), mix(gr(i + vec3(0,1,0)), gr(i + vec3(1,1,0)), f.x), f.y), mix(mix(gr(i + vec3(0,0,1)), gr(i + vec3(1,0,1)), f.x), mix(gr(i + vec3(0,1,1)), gr(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float ghisa(vec3 p) { return grana(p * 620.) * .6 + grana(p * 1500.) * .4; } vec3 oroN = vec3(0.);
@@ -119,11 +119,11 @@ const float ALTO = .0019;
     for (int i = 0; i < 28; i++) { h = textureGrad(tO, q, dx, dy).r; if (h >= z) break; hp = h; zp = z; qp = q; z -= 1. / 28.; q += passo / 28.; }
     float a = zp - hp, b = h - z; q = mix(qp, q, clamp(a / max(a + b, 1e-4), 0., 1.));
     h = textureGrad(tO, q, dx, dy).r;
-    float e = max(1.2 / ${px.toFixed(1)}, .5 * max(length(dx), length(dy)));
+    float e = max(1.2 / uPx, .5 * max(length(dx), length(dy)));
     vec2 d = vec2(textureGrad(tO, q + vec2(e, 0.), dx, dy).r - textureGrad(tO, q - vec2(e, 0.), dx, dy).r, textureGrad(tO, q + vec2(0., e), dx, dy).r - textureGrad(tO, q - vec2(0., e), dx, dy).r) / (2. * e) * ALTO * sc;
     d *= min(1., 1.5 / max(length(d), 1e-4)); 
     oroM = smoothstep(.10, .26, h) * peso; oroZ = peso; oroN = normalize(N - A * d.x - B * d.y);
-    float largo = textureLod(tO, q, ${(Math.log2(px) - 8.4).toFixed(1)}).r, cavo = clamp(.62 + (h - largo) * .75, .22, 1.08);
+    float largo = textureLod(tO, q, log2(uPx) - 8.4).r, cavo = clamp(.62 + (h - largo) * .75, .22, 1.08);
     diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.93, .60, .235) * cavo, oroM);
   } }`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>').replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
 if (metalnessFactor > .5) { oroM = 0.; oroZ = 0.; diffuseColor.rgb = texture2D(map, vMapUv).rgb; }
@@ -146,11 +146,11 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
 
   /* caricamento con avanzamento reale */
   const HD = innerWidth > 900 && R.capabilities.maxTextureSize >= 8192 ? '4k' : '2k';
-  const F = ['singer' + est, 'shears' + est, 'studio.json', `pelle-normale-${HD}.webp`, `pelle-colore-${HD}.webp`, 'pelle-ruvida-2k.webp', 'legno.webp', `oro-rilievo-${HD == '4k' ? '8k' : '4k'}.webp`, ...(HD == '4k' ? ['macchina-4k.webp'] : [])], got = F.map(() => 0), TOT = HD == '4k' ? 16784528 : 12804732;
+  const F = ['singer' + est, 'shears' + est, 'studio.json', 'pelle-normale-2k.webp', 'pelle-colore-2k.webp', 'pelle-ruvida-1k.webp', 'legno.webp', 'oro-rilievo-4k.webp'], got = F.map(() => 0), TOT = 10266408;
   const buf = await Promise.all(F.map(async (f, i) => { const q = await fetch(base + f); if (!q.ok) throw Error(f + ' ' + q.status); const rd = q.body.getReader(), c = []; for (;;) { const { done, value } = await rd.read(); if (done) break; c.push(value); got[i] += value.length; onProgress(cl(got.reduce((a, b) => a + b) / TOT)); } const b = new Blob(c); if (!f.endsWith('.json')) return b.arrayBuffer(); const s = atob(JSON.parse(await b.text())), u = new Uint8Array(s.length); for (let k = 0; k < s.length; k++) u[k] = s.charCodeAt(k); return u.buffer; }));
   const L = new GLTFLoader(), [mac, forb] = await Promise.all([L.parseAsync(buf[0], ''), L.parseAsync(buf[1], '')]);
   const tex = async (b, srgb, flip) => { const t = new THREE.Texture(await createImageBitmap(new Blob([b], { type: 'image/webp' }), { imageOrientation: flip ? 'flipY' : 'none', colorSpaceConversion: 'none' })); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = A; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
-  const [tN, tC, tR, tL, tO, tM] = await Promise.all(buf.slice(3).map((b, i) => tex(b, i == 1 || i == 3 || i == 5, i < 3)));
+  const [tN, tC, tR, tL, tO] = await Promise.all(buf.slice(3).map((b, i) => tex(b, i == 1 || i == 3 || i == 5, i < 3)));
   tO.format = THREE.RedFormat; tO.wrapS = tO.wrapT = THREE.ClampToEdgeWrapping;
   { const h = new RGBELoader().parse(buf[2]), t = new THREE.DataTexture(h.data, h.width, h.height, THREE.RGBAFormat, h.type); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.flipY = true; t.needsUpdate = true; const g = new THREE.PMREMGenerator(R); S.environment = g.fromEquirectangular(t).texture; g.dispose(); t.dispose(); }
 
@@ -163,7 +163,7 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
     const M = new THREE.Mesh(g, m); M.castShadow = M.receiveShadow = true; pz[o.name.split('_')[0]] = M; G.add(M); });
   const perno = (M, y, z) => { M.geometry.translate(0, -y, -z); M.position.set(0, y, z); };
   perno(pz.rotator, 1.134, .0255); perno(pz.circle, .5465, -.0395);
-  { const o = pz.main.material, m = new THREE.MeshPhysicalMaterial({ map: tM || o.map, normalMap: o.normalMap, normalScale: new THREE.Vector2(.35, .35), roughnessMap: o.roughnessMap, metalnessMap: o.metalnessMap, roughness: 1, metalness: 1, clearcoat: .22, clearcoatRoughness: .38, specularIntensity: .8 }); if (tM) { tM.flipY = false; } decoriOro(m, tO); pz.main.material = m; }
+  { const o = pz.main.material, m = new THREE.MeshPhysicalMaterial({ map: o.map, normalMap: o.normalMap, normalScale: new THREE.Vector2(.35, .35), roughnessMap: o.roughnessMap, metalnessMap: o.metalnessMap, roughness: 1, metalness: 1, clearcoat: .22, clearcoatRoughness: .38, specularIntensity: .8 }); decoriOro(m, tO); pz.main.material = m; }
   const uAgo = { value: 0 };
   pz.string.material = new THREE.MeshStandardMaterial({ color: 0xe9e2d4, roughness: .7 });
   pz.string.material.onBeforeCompile = s => { s.uniforms.uA = uAgo; s.vertexShader = 'uniform float uA;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y+=uA*(1.-smoothstep(.99,1.06,position.y));'); };
@@ -233,7 +233,7 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
 
   /* ---------- regia ---------- */
   let ROTA = null; const T = { pelle: .16, taglio: .34, passa: .54, cuce: .62, fine: .82 };
-  let W = 0, H = 0, t = 0, tv = 0, punto = 40, spinta = 0, vis = true, gira = 0, giraV = 0, prima = 0, pronto = false;
+  let W = 0, H = 0, t = 0, tv = 0, punto = 40, spinta = 0, vis = true, gira = 0, prima = 0, pronto = false, PIATTA = false;
   const wide = () => cl((W / H - .7) / .8); // 0 telefono, 1 desktop
   const due = guanto.clone(); S.add(due); const pR2 = due.children[4], pB2 = due.children[5];
   function camera(time) {
@@ -248,15 +248,17 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
       [.62, V(-.12, 1.09, .3), V(.0, .965, .02), 30],
       [.7, V(-.085, 1.015, .175), V(.022, .966, .034), 28],
       [.8, V(-.125, 1.05, .165), V(.02, .97, .03), 28],
-      [.9, V(-.02, 1.69, mix(1.5, .98, w)), V(0, 1.71, .15), 30],
-      [1, V(-.02, 1.73, mix(1.42, .88, w)), V(0, 1.745, .15), 30]];
+      [.9, V(0, 1.69, mix(1.5, .98, w)), V(0, 1.71, .15), 30],
+      [1, V(0, 1.73, mix(1.42, .88, w)), V(0, 1.745, .15), 30]];
     let i = 0; while (i < C.length - 2 && t > C[i + 1][0]) i++; const a = C[i], b = C[i + 1], u = ss(0, 1, (t - a[0]) / (b[0] - a[0]));
     const p = a[1].clone().lerp(b[1], u), q = a[2].clone().lerp(b[2], u); if (!ridotto) { p.x += sin(time * .23) * .006; p.y += sin(time * .31) * .004; }
     cam.position.copy(p); cam.lookAt(q); cam.fov = mix(a[3], b[3], u);
     // spazio per i testi: soggetto a destra su desktop, in alto su telefono
-    const h0 = 1 - ss(.02, .13, t), ox = mix(0, mix(-.12, -.115, h0), w), oy = mix(mix(mix(.1, .19, ss(.85, .95, t)), -.24, h0), 0, w); cam.setViewOffset(W, H, ox * W, oy * H, W, H); cam.updateProjectionMatrix();
+    const h0 = 1 - ss(.02, .13, t), ox = mix(0, mix(-.12, -.115, h0), w) * (1 - ss(.82, .92, t)), oy = mix(mix(mix(.1, 0, ss(.82, .92, t)), -.24, h0), 0, w); PIATTA ? cam.clearViewOffset() : cam.setViewOffset(W, H, ox * W, oy * H, W, H); cam.updateProjectionMatrix();
   }
   const EUL = new THREE.Euler(), Q0 = new THREE.Quaternion().setFromEuler(EUL.set(-PI / 2, 0, 0)), Q1 = new THREE.Quaternion();
+  const cCuoio = new THREE.Color(AV), cNero = new THREE.Color('#2b2c31'), CG = new THREE.Vector3();
+  su.geometry.computeBoundingBox(); const cen = su.geometry.boundingBox.getCenter(new THREE.Vector3()); cen.z = 0;
   function stato(time, dt) {
     S.environmentRotation.y = ROTA ?? mix(mix(3, 2.55, ss(.08, .2, t)), .117, ss(.82, .93, t)) + (ridotto ? 0 : sin(time * .28) * .16); lampada.intensity = .035 * ss(.58, .64, t) * (1 - ss(.82, .86, t));
     const cuce = t < .15 || (t > T.cuce - .01 && t < T.fine + .03), N = riga.length;
@@ -266,30 +268,43 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
     pz.lever.position.y = 0;
     // posizione del guanto sotto l'ago
     const at = i => riga[cl(i, 0, N - 1)], k = Math.floor(s), av = ss(.45, .95, f); let P = s < N ? at(k) : at(0), Pn = s < N ? at(k + 1) : at(0); let gx = mix(P[0], Pn[0], av), gy = mix(P[1], Pn[1], av); if (s >= N) { const u = ss(0, 1, (s - N) / 28), l = at(N - 1); gx = mix(l[0], at(0)[0], u); gy = mix(l[1], at(0)[1], u); }
-    const pMac = V(AGO.x - gx, AGO.y + .003, AGO.z + gy), pHide = V(HIDE.x, HIDE.y + .0012, HIDE.z), pFin = V(mix(-.03, -.03, wide()), 1.6, .15);
+    const pMac = V(AGO.x - gx, AGO.y + .003, AGO.z + gy), pHide = V(HIDE.x, HIDE.y + .0012, HIDE.z), pFin = V(0, 1.6, .15);
     const taglio = cl((t - T.taglio - .015) / (T.passa - T.taglio - .045)), m1 = ss(T.passa - .015, T.cuce, t), m2 = ss(T.fine, .91, t), inizio = t < .15;
     pel1.visible = taglio < 1; pel2.visible = !pel1.visible; tubo.visible = taglio > 0 && taglio < 1; tubo.geometry.setDrawRange(0, Math.floor(nT * taglio / 30) * 30);
     guanto.visible = inizio || taglio >= 1;
     if (inizio) { guanto.position.copy(pMac); guanto.quaternion.copy(Q0); gonfio.value = .12; }
     else { guanto.position.copy(pHide).lerp(pMac, m1); guanto.position.y += sin(m1 * PI) * .075; guanto.quaternion.copy(Q0); gonfio.value = .12 * m1;
-      if (m2 > 0) { guanto.position.lerp(pFin, m2); guanto.position.z += sin(m2 * PI) * .16; Q1.setFromEuler(EUL.set(-.12, gira + (ridotto ? 0 : sin(time * .5) * .32) - .25, .1, 'YXZ')); guanto.quaternion.slerp(Q1, m2); gonfio.value = mix(.12, 1, m2); } }
+      if (m2 > 0) { guanto.position.lerp(pFin, m2); guanto.position.z += sin(m2 * PI) * .16; Q1.setFromEuler(EUL.set(0, gira - .35, 0, 'YXZ')); guanto.quaternion.slerp(Q1, m2); gonfio.value = mix(.12, 1, m2);
+        CG.copy(cen).applyQuaternion(guanto.quaternion).multiplyScalar(1.28); guanto.position.x -= CG.x * m2; guanto.position.y += (1.745 - pFin.y - CG.y) * m2; guanto.position.z -= CG.z * m2; } }
+    if (m2 > 0) { if (!ridotto) gira += dt * .32 * m2; } else gira = 0; // giro lento e completo
+    contro.intensity = .45 + 2.6 * m2; mG.specularIntensity = .75 + .25 * m2; mG.roughness = 1 - .2 * m2;
+    mG.color.copy(cCuoio).lerp(cNero, ss(.05, .75, m2));
     guanto.scale.setScalar(1 + m2 * .28);
     posa(); const tutte = m2 > .12; pR.count = !inizio && t < T.cuce - .005 ? 0 : tutte ? N : fatti; pB.count = Math.round(ss(.84, .95, t) * pB.instanceMatrix.count);
-    due.visible = m2 > .02; if (due.visible) { const w = wide(), e = ss(.84, .95, t); due.position.set(guanto.position.x + mix(.02, mix(.055, .115, w), e), guanto.position.y - .022 * e, guanto.position.z - .05 - .03 * e); due.quaternion.setFromEuler(EUL.set(-.12, -gira * .6 - (ridotto ? 0 : sin(time * .5 + .6) * .2) + PI + .35, -.2 * e, 'YXZ')); due.scale.set(guanto.scale.x, guanto.scale.x, guanto.scale.x); pR2.count = pR.count; pB2.count = pB.count; }
+    due.visible = false; if (due.visible) { const w = wide(), e = ss(.84, .95, t); due.position.set(guanto.position.x + mix(.02, mix(.055, .115, w), e), guanto.position.y - .022 * e, guanto.position.z - .05 - .03 * e); due.quaternion.setFromEuler(EUL.set(-.12, -gira * .6 - (ridotto ? 0 : sin(time * .5 + .6) * .2) + PI + .35, -.2 * e, 'YXZ')); due.scale.set(guanto.scale.x, guanto.scale.x, guanto.scale.x); pR2.count = pR.count; pB2.count = pB.count; }
     { const e = ss(.02, .13, t), f = 1 - e, a = sin(e * PI) * .07; piel.position.set(HIDE.x - f * .75, HIDE.y + a, HIDE.z); piel.rotation.y = f * .5; ROT.position.set(-f * .75, a * 1.4, 0); piel.visible = ROT.visible = e > 0; sole.target.position.y = .95 + .65 * m2; sole.position.y = 2.6 + .65 * m2; }
     // forbici lungo il contorno
     const vf = ss(T.taglio - .05, T.taglio, t) * (1 - ss(T.passa - .03, T.passa + .01, t)); FO.visible = vf > .01;
     if (FO.visible) { const u = cl(taglio, .001, .999), c = curva.getPointAt(u), a = curva.getPointAt(cl(u - .035)), b = curva.getPointAt(cl(u + .035)); const an = Math.atan2(b.y - a.y, b.x - a.x); FO.userData.a ??= an; let d = an - FO.userData.a; d = Math.atan2(sin(d), cos(d)); FO.userData.a += d * (1 - exp(-dt * 6)); const q = FO.userData.a, tx = cos(q), ty = sin(q), Lp = .116; FO.position.set(HIDE.x + c.x - tx * Lp, HIDE.y + .022 + (1 - vf) * .3, HIDE.z - c.y + ty * Lp); FO.rotation.set(0, q + PI, .165); const ap = .09 * (.5 + .5 * sin(taglio * 150)); lame.forEach((m, i) => m.rotation.z = i == 0 ? ap : i == 1 ? -ap : 0); }
   }
   function misura() { const r = canvas.parentElement.getBoundingClientRect(); if (r.width == W && r.height == H) return; W = r.width; H = r.height; R.setPixelRatio(min(devicePixelRatio || 1, W < 700 ? 2 : 2)); R.setSize(W, H, false); cam.aspect = W / H; }
-  function quadro(ms) { const time = ms / 1000, dt = min(.05, time - prima || .016); prima = time; misura(); const d = tv - t; t += ridotto ? d : d * (1 - exp(-dt * 7)); if (!giraV) gira *= exp(-dt * .5); stato(time, dt); camera(time); R.render(S, cam); }
+  function quadro(ms) { const time = ms / 1000, dt = min(.05, time - prima || .016); prima = time; misura(); const d = tv - t; t += ridotto ? d : d * (1 - exp(-dt * 7)); stato(time, dt); camera(time); R.render(S, cam); }
   const api = {
     progress(p) { spinta += abs(p - tv) * 260; tv = cl(p); if (ridotto) api.disegna(); },
-    ruota(dx) { gira += dx; }, tieni(v) { giraV = v; },
-    colore(c, f) { mG.color.set(c); filo.color.set(f); if (ridotto) api.disegna(); },
-    visibile(v) { if (v == vis && pronto) return; vis = v; R.setAnimationLoop(v && !ridotto ? quadro : null); }, disegna() { quadro(performance.now()); },
-    ambiente: S, rota(v) { ROTA = v; }, luci: { sole, contro, lampada }, prova(p, s) { t = tv = p; punto = s ?? punto; for (let i = 0; i < 12; i++) stato(1, .05); misura(); camera(1); R.render(S, cam); }, info: () => ({ yT, yP, via: via.length, bordo: bordo.length, tri: R.info.render.triangles })
+        visibile(v) { if (v == vis && pronto) return; vis = v; R.setAnimationLoop(v && !ridotto ? quadro : null); }, disegna() { quadro(performance.now()); },
+    ambiente: S, rota(v) { ROTA = v; }, angolo(v) { gira = v; }, piatta(v) { PIATTA = v; }, luci: { sole, contro, lampada }, prova(p, s) { t = tv = p; punto = s ?? punto; for (let i = 0; i < 12; i++) stato(1, .05); misura(); camera(1); R.render(S, cam); }, info: () => ({ yT, yP, via: via.length, bordo: bordo.length, tri: R.info.render.triangles })
   };
   misura(); await R.compileAsync(S, cam); pronto = true; vis = true; if (ridotto) api.disegna(); else R.setAnimationLoop(quadro);
+  /* il sito parte con le texture leggere; quelle 4K e 8K arrivano dopo, una alla volta, e le sostituiscono */
+  if (HD == '4k') (async () => {
+    const respiro = () => new Promise(f => setTimeout(f, 120));
+    const cambia = async (nome, flip, ...L) => { const q = await fetch(base + nome); if (!q.ok) return; const im = await createImageBitmap(await q.blob(), { imageOrientation: flip ? 'flipY' : 'none', colorSpaceConversion: 'none' });
+      for (const x of L) { x.dispose(); x.source = new THREE.Source(im); x.needsUpdate = true; R.initTexture(x); await respiro(); } };
+    await respiro();
+    await cambia('oro-rilievo-8k.webp', false, tO); tO.userData.px.value = tO.image.width;
+    await cambia('macchina-4k.webp', false, pz.main.material.map);
+    await cambia('pelle-colore-4k.webp', true, tC, nr[0]); await cambia('pelle-normale-4k.webp', true, tN, nr[1]);
+    api.piena = true; if (ridotto) api.disegna();
+  })().catch(e => console.warn('texture 4K', e));
   return api;
 }

@@ -3,6 +3,8 @@
 - `assets/scena.js`: scena 3D (three.js r170 in `assets/vendor`)
 - `assets/pelle-*.webp`: pelle vera fotografata in 4K (computer) e 2K (telefono); `macchina-4k.webp`, `legno.webp`: macchina e tavolo; `studio.json`: luci da studio fotografico
 - `assets/oro-rilievo-8k/4k.webp`: decori oro della macchina, disegnati da zero (`sorgenti/oro.py`): il grigio è l'altezza del rilievo
+- `assets/macchina-computer/tavoletta/telefono.webp`: immagine della macchina mostrata subito, identica al primo fotogramma 3D (`sorgenti/posa.mjs`). Va rifatta se cambia l'inquadratura iniziale
+- Le texture leggere partono subito, quelle 4K e 8K le sostituiscono dopo l'avvio
 - `assets/prodotti.json`, `assets/foto/`: prodotti e foto presi dal sito attuale
 - `singer.json`, `shears.json`: copie dei .glb per il link di anteprima, su WordPress non servono
 - `sorgenti/`: script usati per preparare texture, modelli e foto
