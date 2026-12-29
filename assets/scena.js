@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/loaders/GLTFLoader.js';
 import { toCreasedNormals } from './vendor/utils/BufferGeometryUtils.js';
+import { creaLente, ombreMorbide } from './lente.js';
 import { RGBELoader } from './vendor/loaders/RGBELoader.js';
 
 const { sin, cos, PI, abs, min, max, sqrt, hypot, exp } = Math;
@@ -106,7 +107,8 @@ float gr(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.54
 float grana(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(gr(i), gr(i + vec3(1,0,0)), f.x), mix(gr(i + vec3(0,1,0)), gr(i + vec3(1,1,0)), f.x), f.y), mix(mix(gr(i + vec3(0,0,1)), gr(i + vec3(1,0,1)), f.x), mix(gr(i + vec3(0,1,1)), gr(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float ghisa(vec3 p) { return grana(p * 620.) * .6 + grana(p * 1500.) * .4; } vec3 oroN = vec3(0.);
 const float ALTO = .0019;
-` + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+` + s.fragmentShader.replace('#include <map_fragment>', `if (vOp.y > .562 && vOp.y < .612 && vOp.x > .035 && vOp.x < .289) discard; // via la scritta del vecchio marchio dal basamento
+#include <map_fragment>
 { vec3 n = normalize(vOn), g = abs(n); vec3 A, B, N; float sc, peso; vec2 o, lo, hi;
   bool piano = n.y > .8 && vOp.y > .93 && vOp.y < .975;
   if (piano) { A = vec3(1,0,0); B = vec3(0,0,1); N = vec3(0,1,0); sc = 1. / .4861; o = (vOp.xz - vec2(-.0896, -.0858)) * sc; lo = vec2(0.); hi = vec2(1., .461); peso = 1.; }
@@ -131,7 +133,8 @@ if (vOp.y > 1.03 && vOp.y < 1.2 && vOp.x > -.004 && vOp.x < .0262 && diffuseColo
 float ferro = step(.5, metalnessFactor), lont = clamp(1. - length(fwidth(vOp)) * 900., 0., 1.), usura = grana(vOp * 34.) * .6 + grana(vOp * 90.) * .4;
 if (ferro < .5) { diffuseColor.rgb = max(diffuseColor.rgb, vec3(.0065, .0063, .0062)) * (.8 + .5 * usura); roughnessFactor = .47 + .16 * usura; }
 else { roughnessFactor = clamp(roughnessFactor * .7 + .2 + .12 * usura, .32, .8); diffuseColor.rgb *= .8 + .18 * usura; }
-roughnessFactor = mix(roughnessFactor, .27 + .1 * usura, oroM); metalnessFactor = mix(metalnessFactor, 1., oroM);`).replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
+{ float w = grana(vOp * 260.) * .6 + grana(vOp * 700.) * .4, via = smoothstep(.70, .80, w * .62 + usura * .42) * .85; oroM *= 1. - via; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012, .010, .008), via * oroZ * (1. - ferro)); }
+roughnessFactor = mix(roughnessFactor, .25 + .2 * usura, oroM); metalnessFactor = mix(metalnessFactor, 1., oroM);`).replace('#include <clearcoat_normal_fragment_maps>', `#include <clearcoat_normal_fragment_maps>
 { float k = lont * (1. - oroM) * mix(.13, .05, ferro), g0 = ghisa(vOp); vec3 gg = vec3(ghisa(vOp + vec3(.0004, 0., 0.)), ghisa(vOp + vec3(0., .0004, 0.)), ghisa(vOp + vec3(0., 0., .0004))) - g0;
   vec3 v = normalize((viewMatrix * vec4(oroN + 1e-6, 0.)).xyz); normal = normalize(mix(normal, v, oroZ)); clearcoatNormal = normalize(mix(clearcoatNormal, v, oroZ)); vec3 gv = (viewMatrix * vec4(gg, 0.)).xyz * k * 4.; normal = normalize(normal - gv); clearcoatNormal = normalize(clearcoatNormal - gv * .5); }`).replace('#include <lights_physical_fragment>', `#include <lights_physical_fragment>
 material.clearcoat *= 1. - .75 * oroM;`);
@@ -139,10 +142,10 @@ material.clearcoat *= 1. - .75 * oroM;`);
 }
 
 export async function creaScena({ canvas, base = 'assets/', onProgress = () => {}, ridotto = false, est = '.glb' }) {
-  const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  const R = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+  R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; const LEGGERO = innerWidth < 900; ombreMorbide(LEGGERO);
   const S = new THREE.Scene(); S.environmentIntensity = 1;
-  const cam = new THREE.PerspectiveCamera(30, 1, .01, 20), A = R.capabilities.getMaxAnisotropy();
+  const cam = new THREE.PerspectiveCamera(30, 1, .01, 20), A = R.capabilities.getMaxAnisotropy(), lente = creaLente(R, cam, LEGGERO);
 
   /* caricamento con avanzamento reale */
   const HD = innerWidth > 900 && R.capabilities.maxTextureSize >= 8192 ? '4k' : '2k';
@@ -192,7 +195,7 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
   /* punti: piccole capsule di filo, istanziate */
   const altezzaPt = (x, y) => mix(H0 + .0002, alt(x, y, true) + curva3(x, y), gonfio.value);
   const riga = []; // sei file lungo le tre nervature, in ordine di cucitura
-  for (const { a, b } of NERV) for (const s of [-1, 1]) { const n = 24, dx = b[0] - a[0], dy = b[1] - a[1], l = hypot(dx, dy); for (let i = 0; i < n; i++) { const t = (i + .5) / n; riga.push([a[0] + dx * t + s * dy / l * .0027, a[1] + dy * t - s * dx / l * .0027, Math.atan2(dy, dx), i]); } }
+  for (const { a, b } of NERV) for (const s of [-1, 1]) { const n = 24, dx = b[0] - a[0], dy = b[1] - a[1], l = hypot(dx, dy); for (let i = 0; i < n; i++) { const t = (i + .5) / n; riga.push([a[0] + dx * t + s * dy / l * .0027, a[1] + dy * t - s * dx / l * .0027, Math.atan2(dy, dx), i]); } if (s > 0) riga.push(...riga.splice(-n).reverse()); }
   const via = contorno(sdGuanto), bordo = []; { let acc = 0; for (let i = 1; i < via.length; i++) { acc += hypot(via[i][0] - via[i - 1][0], via[i][1] - via[i - 1][1]); if (acc > .0034) { acc = 0; const j = min(i + 1, via.length - 1), k = max(i - 1, 0), tx = via[j][0] - via[k][0], ty = via[j][1] - via[k][1], l = hypot(tx, ty) || 1; const x = via[i][0] + ty / l * .0021, y = via[i][1] - tx / l * .0021; if (sdGuanto(x, y) < -.0012) bordo.push([x, y, Math.atan2(ty, tx)]); } } }
   const orlo = []; for (let x = -.034; x < .035; x += .0034) orlo.push([x, .0062, 0]);
   const rit = document.createElement('canvas'); rit.width = 64; rit.height = 32; { const c = rit.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, 64, 32); c.strokeStyle = '#000'; c.lineWidth = 3.5; for (let i = -4; i < 12; i++) { c.beginPath(); c.moveTo(i * 8, 0); c.lineTo(i * 8 + 16, 32); c.stroke(); } } const tw = new THREE.CanvasTexture(rit); tw.wrapS = tw.wrapT = THREE.RepeatWrapping; tw.rotation = PI / 2; tw.repeat.set(1, 1);
@@ -214,7 +217,7 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
   /* piano del tavolo in rovere sbiancato, con l'incasso per la base della macchina */
   { const rr = (o, x0, x1, y0, y1, q) => { o.moveTo(x0 + q, y0); o.lineTo(x1 - q, y0); o.quadraticCurveTo(x1, y0, x1, y0 + q); o.lineTo(x1, y1 - q); o.quadraticCurveTo(x1, y1, x1 - q, y1); o.lineTo(x0 + q, y1); o.quadraticCurveTo(x0, y1, x0, y1 - q); o.lineTo(x0, y0 + q); o.quadraticCurveTo(x0, y0, x0 + q, y0); return o; };
     const sh = rr(new THREE.Shape(), -.516, .562, -.304, .304, .02); sh.holes.push(rr(new THREE.Path(), -.0915, .3985, -.140, .0878, .013)); const g = new THREE.ExtrudeGeometry(sh, { depth: .034, bevelEnabled: true, bevelSize: .0018, bevelThickness: .0018, bevelSegments: 3, curveSegments: 10 });
-    tL.repeat.set(1.5, 1.5); tL.rotation = PI / 2; const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: tL, color: new THREE.Color(1.22, 1.2, 1.17), roughness: .55, clearcoat: .15, clearcoatRoughness: .45 })); m.rotation.x = -PI / 2; m.position.y = yT - .0355; m.castShadow = m.receiveShadow = true; S.add(m); }
+    tL.repeat.set(1.5, 1.5); tL.rotation = PI / 2; const m = new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({ map: tL, color: new THREE.Color(1.24, 1.19, 1.12), roughness: .55, clearcoat: .15, clearcoatRoughness: .45 })); m.rotation.x = -PI / 2; m.position.y = yT - .0355; m.castShadow = m.receiveShadow = true; S.add(m); }
 
   /* rocchetti di filo sul tavolo */
   const rocchetto = (x, z, c, s = 1) => { const g = new THREE.Group(), w = new THREE.MeshStandardMaterial({ color: 0xb98a5a, roughness: .55 }); const pr = [[0, 0], [.0125, 0], [.0125, .0025], [.007, .005], [.007, .033], [.0125, .0355], [.0125, .038], [.003, .038], [.003, .03]].map(p => new THREE.Vector2(...p)); g.add(new THREE.Mesh(new THREE.LatheGeometry(pr, 48), w)); const fp = []; for (let i = 0; i <= 1400; i++) { const t = i / 1400, a = t * PI * 2 * 38, y = .0062 + .0258 * (.5 - .5 * cos(t * PI * 2)), r = .0104 + .0006 * sin(t * PI); fp.push(V(cos(a) * r, y, sin(a) * r)); } const core = new THREE.Mesh(new THREE.CylinderGeometry(.0104, .0104, .027, 40), new THREE.MeshPhysicalMaterial({ color: c, roughness: .6, sheen: .6 })); core.position.y = .019; g.add(core, new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fp), 2600, .00042, 4), core.material)); g.traverse(o => o.castShadow = o.receiveShadow = true); g.position.set(x, yT, z); g.scale.setScalar(s); S.add(g); return g; };
@@ -227,16 +230,24 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
   rotolo('#17171a', yT + .0205, -.215, -.45, .3); rotolo('#e6dccb', yT + .0205, -.258, -.47, .31); rotolo('#5b371f', yT + .056, -.237, -.44, .27);
 
   /* luci */
-  const sole = new THREE.DirectionalLight(0xfff6ec, 1.5); sole.position.set(-1.1, 2.6, 1.3); sole.target.position.set(-.05, .95, .02); sole.castShadow = true; sole.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048); Object.assign(sole.shadow.camera, { left: -.62, right: .62, top: .5, bottom: -.5, near: .5, far: 4 }); sole.shadow.bias = -.0002; sole.shadow.normalBias = .0012; sole.shadow.radius = 5; S.add(sole, sole.target);
+  const sole = new THREE.DirectionalLight(0xfff6ec, 1.5); sole.position.set(-1.1, 2.6, 1.3); sole.target.position.set(-.05, .95, .02); sole.castShadow = true; sole.shadow.mapSize.setScalar(2048); Object.assign(sole.shadow.camera, { left: -.62, right: .62, top: .5, bottom: -.5, near: .5, far: 4 }); sole.shadow.bias = -.0002; sole.shadow.normalBias = .0012; sole.shadow.radius = 5; S.add(sole, sole.target);
   const contro = new THREE.DirectionalLight(0xffffff, .45); contro.position.set(1.6, 1.7, -1.4); S.add(contro);
   const lampada = new THREE.PointLight(0xffe2bd, 0, .5, 2); lampada.position.set(-.03, 1.07, .1); S.add(lampada); // la lucina della macchina
 
   /* ---------- regia ---------- */
   let ROTA = null; const T = { pelle: .16, taglio: .34, passa: .54, cuce: .62, fine: .82 };
-  let W = 0, H = 0, t = 0, tv = 0, punto = 40, spinta = 0, vis = true, gira = 0, prima = 0, pronto = false, PIATTA = false;
+  let W = 0, H = 0, t = 0, tv = 0, spinta = 0, vis = true, gira = 0, prima = 0, pronto = false, PIATTA = false, qualita = 1, media = .016, prova0 = Infinity, fuoco = 1, apre = 1, arrivo = 1, mx = 0, my = 0, px_ = 0, py_ = 0;
   const wide = () => cl((W / H - .7) / .8); // 0 telefono, 1 desktop
   const due = guanto.clone(); S.add(due); const pR2 = due.children[4], pB2 = due.children[5];
-  function camera(time) {
+  const filoD = filo.clone(); filoD.transparent = true; pR2.material = filoD;
+  const N = riga.length, cum = [0]; for (let i = 1; i < N; i++) cum.push(cum[i - 1] + (hypot(riga[i][0] - riga[i - 1][0], riga[i][1] - riga[i - 1][1]) > .0034 ? 7 : 1)); const PASSI = cum[N - 1] + 1;
+  const dove = s => { let i = 0, h = N - 1; while (i < h) { const m = (i + h + 1) >> 1; cum[m] <= s ? i = m : h = m - 1; } const d = i < N - 1 ? cum[i + 1] - cum[i] : 1, f = cl((s - cum[i]) / d), P = riga[i], Q = riga[min(i + 1, N - 1)], sal = d > 1, a = sal ? ss(.12, .88, f) : ss(.45, .95, f);
+    return { x: mix(P[0], Q[0], a), y: mix(P[1], Q[1], a), su: sal ? sin(f * PI) * .0025 : 0, alzo: sal || i == N - 1 ? 1 : .5 + .5 * cos(f * 2 * PI), giro: i + (sal ? 0 : f), fatti: min(N, i + (f > .5 || sal ? 1 : 0)) }; };
+  const cv = new THREE.CatmullRomCurve3([V(), V(), V(), V()], false, 'centripetal'), lungo = (u, out, ...P) => { cv.points = P; return cv.getPoint(cl(u), out); };
+  const POSATO = V(.33, yT + .0012, .262), QP = new THREE.Quaternion().setFromEuler(new THREE.Euler(-PI / 2, 0, 1.32));
+  let sA = 40, sB = 0, velA = 3, velB = 0, riposo = 0;
+  if (!ridotto && matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  function camera(time, dt = .016) {
     const w = wide(), C = [
       [0, V(mix(-.05, -.33, w), 1.24, mix(1.15, .78, w)), V(mix(.15, .16, w), mix(1.02, 1.045, w), 0), mix(38, 30, w)],
       [.055, V(mix(.12, .03, w), 1.2, mix(.5, .4, w)), V(mix(.17, .2, w), 1.125, .03), 28],
@@ -248,10 +259,15 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
       [.62, V(-.12, 1.09, .3), V(.0, .965, .02), 30],
       [.7, V(-.085, 1.015, .175), V(.022, .966, .034), 28],
       [.8, V(-.125, 1.05, .165), V(.02, .97, .03), 28],
-      [.9, V(0, 1.69, mix(1.5, .98, w)), V(0, 1.71, .15), 30],
+      [.85, V(-.16, mix(1.3, 1.2, w), mix(.95, .74, w)), V(0, 1.1, .1), 30],
+      [.925, V(0, 1.69, mix(1.5, .98, w)), V(0, 1.71, .15), 30],
       [1, V(0, 1.73, mix(1.42, .88, w)), V(0, 1.745, .15), 30]];
     let i = 0; while (i < C.length - 2 && t > C[i + 1][0]) i++; const a = C[i], b = C[i + 1], u = ss(0, 1, (t - a[0]) / (b[0] - a[0]));
     const p = a[1].clone().lerp(b[1], u), q = a[2].clone().lerp(b[2], u); if (!ridotto) { p.x += sin(time * .23) * .006; p.y += sin(time * .31) * .004; }
+    // l'inquadratura accompagna il guanto quando viene spostato e quando sale
+    if (guanto.visible) { CG.copy(cen).applyQuaternion(guanto.quaternion).multiplyScalar(guanto.scale.x).add(guanto.position); q.lerp(CG, max(mix(.92, .55, w) * ss(T.passa, T.passa + .03, t) * (1 - ss(T.cuce - .02, T.cuce + .015, t)), ss(T.fine - .015, T.fine + .03, t))); }
+    if (arrivo < 1) { arrivo = min(1, arrivo + dt / 2.4); const e = 1 - (1 - arrivo) ** 4; p.sub(q).multiplyScalar(1 + .3 * (1 - e)).add(q); }
+    { const k = 1 - exp(-dt * 3), l = p.distanceTo(q); px_ += (mx - px_) * k; py_ += (my - py_) * k; p.x += px_ * l * .07; p.y -= py_ * l * .045; fuoco = l; apre = mix(.9, .5, max(1 - ss(.03, .13, t), ss(.84, .92, t))); }
     cam.position.copy(p); cam.lookAt(q); cam.fov = mix(a[3], b[3], u);
     // spazio per i testi: soggetto a destra su desktop, in alto su telefono
     const h0 = 1 - ss(.02, .13, t), ox = mix(0, mix(-.12, -.115, h0), w) * (1 - ss(.82, .92, t)), oy = mix(mix(mix(.1, 0, ss(.82, .92, t)), -.24, h0), 0, w); PIATTA ? cam.clearViewOffset() : cam.setViewOffset(W, H, ox * W, oy * H, W, H); cam.updateProjectionMatrix();
@@ -261,40 +277,49 @@ export async function creaScena({ canvas, base = 'assets/', onProgress = () => {
   su.geometry.computeBoundingBox(); const cen = su.geometry.boundingBox.getCenter(new THREE.Vector3()); cen.z = 0;
   function stato(time, dt) {
     S.environmentRotation.y = ROTA ?? mix(mix(3, 2.55, ss(.08, .2, t)), .117, ss(.82, .93, t)) + (ridotto ? 0 : sin(time * .28) * .16); lampada.intensity = .035 * ss(.58, .64, t) * (1 - ss(.82, .86, t));
-    const cuce = t < .15 || (t > T.cuce - .01 && t < T.fine + .03), N = riga.length;
-    const vel = ridotto ? 0 : cuce ? (t < .15 ? 3.2 : 2.6) + min(spinta, 9) : 0; spinta *= exp(-dt * 3);
-    punto += dt * vel; const ciclo = N + 30, s = ((punto % ciclo) + ciclo) % ciclo, fatti = s < N ? Math.floor(s) : Math.round(N * (1 - ss(0, 1, (s - N) / 28)));
-    const f = s % 1, giro = s < N ? s : N; const alzo = s < N ? .5 + .5 * cos(f * 2 * PI) : 1; uAgo.value = pz.needle.position.y = -.004 + alzo * .017; pz.rotator.rotation.x = giro * 2 * PI; pz.circle.rotation.x = giro * .7;
+    /* la macchina: passi di cucitura continui, con salti morbidi da una fila all'altra */
+    const uC = cl((t - T.cuce - .005) / (T.fine - T.cuce - .025)), inizio = t < .13, conB = t > .45; let vA = 0, vB = 0;
+    if (!ridotto && inizio) { if (sA < PASSI) vA = (3 + min(spinta, 5)) * (1 - ss(.02, .045, t)); else { riposo += dt; if (riposo > 3.4) { sA = 0; riposo = 0; } } }
+    if (conB) { const lo = PASSI * uC, hi = PASSI * min(1, uC + (t > T.cuce ? .2 : 0)); vB = sB < lo ? (lo - sB) * 5 + 3 : sB > hi ? (hi - sB) * 6 : !ridotto && sB < hi ? min(3.2, (hi - sB) * 3) : 0; if (ridotto) { sB = lo; vB = 0; } }
+    spinta *= exp(-dt * 3); velA += (vA - velA) * (1 - exp(-dt * 5)); velB += (vB - velB) * (1 - exp(-dt * 9)); sA = cl(sA + velA * dt, 0, PASSI); sB = cl(sB + velB * dt, 0, PASSI);
+    const A = dove(sA), B = dove(sB), M = conB ? B : A, su0 = conB ? 1 - ss(T.cuce - .012, T.cuce, t) + ss(T.fine - .012, T.fine, t) : ss(.03, .045, t), alzo = mix(M.alzo, 1, cl(su0)), corsa = min(1, abs(conB ? velB : velA) / 12);
+    uAgo.value = pz.needle.position.y = -.004 + alzo * .017; pz.rotator.rotation.x = M.giro * 2 * PI; pz.circle.rotation.x = M.giro * .7;
+    G.position.set(sin(time * 71) * .00022 * corsa, sin(time * 93 + 1) * .00016 * corsa, 0);
     pz.lever.position.y = 0;
     // posizione del guanto sotto l'ago
-    const at = i => riga[cl(i, 0, N - 1)], k = Math.floor(s), av = ss(.45, .95, f); let P = s < N ? at(k) : at(0), Pn = s < N ? at(k + 1) : at(0); let gx = mix(P[0], Pn[0], av), gy = mix(P[1], Pn[1], av); if (s >= N) { const u = ss(0, 1, (s - N) / 28), l = at(N - 1); gx = mix(l[0], at(0)[0], u); gy = mix(l[1], at(0)[1], u); }
-    const pMac = V(AGO.x - gx, AGO.y + .003, AGO.z + gy), pHide = V(HIDE.x, HIDE.y + .0012, HIDE.z), pFin = V(0, 1.6, .15);
-    const taglio = cl((t - T.taglio - .015) / (T.passa - T.taglio - .045)), m1 = ss(T.passa - .015, T.cuce, t), m2 = ss(T.fine, .91, t), inizio = t < .15;
+    const sotto_ = o => V(AGO.x - o.x, AGO.y + .003 + o.su, AGO.z + o.y), pMac = sotto_(B), pHide = V(HIDE.x, HIDE.y + .0012, HIDE.z), pFin = V(0, 1.6, .15);
+    const taglio = cl((t - T.taglio - .015) / (T.passa - T.taglio - .045)), m1 = ss(T.passa - .015, T.cuce, t), m2 = ss(T.fine, .925, t);
     pel1.visible = taglio < 1; pel2.visible = !pel1.visible; tubo.visible = taglio > 0 && taglio < 1; tubo.geometry.setDrawRange(0, Math.floor(nT * taglio / 30) * 30);
-    guanto.visible = inizio || taglio >= 1;
-    if (inizio) { guanto.position.copy(pMac); guanto.quaternion.copy(Q0); gonfio.value = .12; }
-    else { guanto.position.copy(pHide).lerp(pMac, m1); guanto.position.y += sin(m1 * PI) * .075; guanto.quaternion.copy(Q0); gonfio.value = .12 * m1;
-      if (m2 > 0) { guanto.position.lerp(pFin, m2); guanto.position.z += sin(m2 * PI) * .16; Q1.setFromEuler(EUL.set(0, gira - .35, 0, 'YXZ')); guanto.quaternion.slerp(Q1, m2); gonfio.value = mix(.12, 1, m2);
-        CG.copy(cen).applyQuaternion(guanto.quaternion).multiplyScalar(1.28); guanto.position.x -= CG.x * m2; guanto.position.y += (1.745 - pFin.y - CG.y) * m2; guanto.position.z -= CG.z * m2; } }
+    /* il primo guanto: cucito all'apertura, poi scivola via e resta posato sul tavolo */
+    { const u = ss(.042, .135, t), torna = ss(.9, 2.6, riposo), a = sotto_(A); if (torna > 0) a.lerp(sotto_(dove(0)), torna); filoD.opacity = riposo > 0 ? 1 - ss(.2, 1.1, riposo) : ss(0, .5, sA); due.visible = m2 < .25;
+      lungo(u, due.position, a, V(a.x + .015, a.y + .014, a.z + .075), V(.13, yP + .062, .29), POSATO); due.quaternion.copy(Q0).slerp(QP, ss(.3, 1, u)); pR2.count = A.fatti; pB2.count = 0; due.scale.setScalar(1); }
+    /* il secondo: tagliato, portato sotto l'ago, cucito e sollevato */
+    guanto.visible = taglio >= 1; gonfio.value = .12 * max(1 - ss(.07, .13, t), m1);
+    lungo(m1, guanto.position, pHide, V(pHide.x + .05, yP + .085, pHide.z + .06), V(pMac.x - .05, yP + .03, pMac.z + .09), pMac);
+    { const o = sin(m1 * PI); guanto.quaternion.setFromEuler(EUL.set(-PI / 2 + .3 * o, .16 * o, -.22 * o, 'XYZ')); }
+    if (m2 > 0) { const v = guanto.position.clone(); lungo(m2, guanto.position, v, V(v.x + .01, v.y + .035, v.z + .1), V(.01, 1.36, .3), pFin); Q1.setFromEuler(EUL.set(0, gira - .35, 0, 'YXZ')); guanto.quaternion.slerp(Q1, ss(.12, .95, m2)); gonfio.value = mix(.12, 1, ss(.1, .9, m2));
+      CG.copy(cen).applyQuaternion(guanto.quaternion).multiplyScalar(1.28); const w = ss(.3, 1, m2); guanto.position.x -= CG.x * w; guanto.position.y += (1.745 - pFin.y - CG.y) * w; guanto.position.z -= CG.z * w; }
     if (m2 > 0) { if (!ridotto) gira += dt * .32 * m2; } else gira = 0; // giro lento e completo
     contro.intensity = .45 + 2.6 * m2; mG.specularIntensity = .75 + .25 * m2; mG.roughness = 1 - .2 * m2;
     mG.color.copy(cCuoio).lerp(cNero, ss(.05, .75, m2));
     guanto.scale.setScalar(1 + m2 * .28);
-    posa(); const tutte = m2 > .12; pR.count = !inizio && t < T.cuce - .005 ? 0 : tutte ? N : fatti; pB.count = Math.round(ss(.84, .95, t) * pB.instanceMatrix.count);
-    due.visible = false; if (due.visible) { const w = wide(), e = ss(.84, .95, t); due.position.set(guanto.position.x + mix(.02, mix(.055, .115, w), e), guanto.position.y - .022 * e, guanto.position.z - .05 - .03 * e); due.quaternion.setFromEuler(EUL.set(-.12, -gira * .6 - (ridotto ? 0 : sin(time * .5 + .6) * .2) + PI + .35, -.2 * e, 'YXZ')); due.scale.set(guanto.scale.x, guanto.scale.x, guanto.scale.x); pR2.count = pR.count; pB2.count = pB.count; }
+    posa(); pR.count = t < T.cuce - .005 ? 0 : m2 > .1 ? N : B.fatti; pB.count = Math.round(ss(.84, .95, t) * pB.instanceMatrix.count);
     { const e = ss(.02, .13, t), f = 1 - e, a = sin(e * PI) * .07; piel.position.set(HIDE.x - f * .75, HIDE.y + a, HIDE.z); piel.rotation.y = f * .5; ROT.position.set(-f * .75, a * 1.4, 0); piel.visible = ROT.visible = e > 0; sole.target.position.y = .95 + .65 * m2; sole.position.y = 2.6 + .65 * m2; }
     // forbici lungo il contorno
     const vf = ss(T.taglio - .05, T.taglio, t) * (1 - ss(T.passa - .03, T.passa + .01, t)); FO.visible = vf > .01;
     if (FO.visible) { const u = cl(taglio, .001, .999), c = curva.getPointAt(u), a = curva.getPointAt(cl(u - .035)), b = curva.getPointAt(cl(u + .035)); const an = Math.atan2(b.y - a.y, b.x - a.x); FO.userData.a ??= an; let d = an - FO.userData.a; d = Math.atan2(sin(d), cos(d)); FO.userData.a += d * (1 - exp(-dt * 6)); const q = FO.userData.a, tx = cos(q), ty = sin(q), Lp = .116; FO.position.set(HIDE.x + c.x - tx * Lp, HIDE.y + .022 + (1 - vf) * .3, HIDE.z - c.y + ty * Lp); FO.rotation.set(0, q + PI, .165); const ap = .09 * (.5 + .5 * sin(taglio * 150)); lame.forEach((m, i) => m.rotation.z = i == 0 ? ap : i == 1 ? -ap : 0); }
   }
-  function misura() { const r = canvas.parentElement.getBoundingClientRect(); if (r.width == W && r.height == H) return; W = r.width; H = r.height; R.setPixelRatio(min(devicePixelRatio || 1, W < 700 ? 2 : 2)); R.setSize(W, H, false); cam.aspect = W / H; }
-  function quadro(ms) { const time = ms / 1000, dt = min(.05, time - prima || .016); prima = time; misura(); const d = tv - t; t += ridotto ? d : d * (1 - exp(-dt * 7)); stato(time, dt); camera(time); R.render(S, cam); }
+  function misura() { const r = canvas.parentElement.getBoundingClientRect(); if (r.width == W && r.height == H) return; W = r.width; H = r.height; R.setPixelRatio(min(devicePixelRatio || 1, 2) * qualita); R.setSize(W, H, false); lente.misura(); cam.aspect = W / H; }
+  function quadro(ms) { const time = ms / 1000, dt = min(.05, time - prima || .016); prima = time; misura(); const d = tv - t; t += ridotto ? d : d * (1 - exp(-dt * 7)); stato(time, dt); camera(time, dt); lente.scatta(S, fuoco, apre, time);
+    // se il dispositivo fatica, abbasso un po' la risoluzione invece di andare a scatti
+    if (!ridotto && time > prova0) { media += (min(dt, .05) - media) * .04; if (media > .027 && qualita > .55) { qualita *= .85; W = 0; media = .016; prova0 = time + 1.5; } } }
   const api = {
     progress(p) { spinta += abs(p - tv) * 260; tv = cl(p); if (ridotto) api.disegna(); },
         visibile(v) { if (v == vis && pronto) return; vis = v; R.setAnimationLoop(v && !ridotto ? quadro : null); }, disegna() { quadro(performance.now()); },
-    ambiente: S, rota(v) { ROTA = v; }, angolo(v) { gira = v; }, piatta(v) { PIATTA = v; }, luci: { sole, contro, lampada }, prova(p, s) { t = tv = p; punto = s ?? punto; for (let i = 0; i < 12; i++) stato(1, .05); misura(); camera(1); R.render(S, cam); }, info: () => ({ yT, yP, via: via.length, bordo: bordo.length, tri: R.info.render.triangles })
+    entra() { arrivo = 0; prova0 = performance.now() / 1000 + 4; },
+    ambiente: S, rota(v) { ROTA = v; }, angolo(v) { gira = v; }, piatta(v) { PIATTA = v; }, luci: { sole, contro, lampada }, prova(p, s) { t = tv = p; if (s != null) sA = cum[min(s, N - 1)] + .1; sB = PASSI * cl((p - T.cuce - .005) / (T.fine - T.cuce - .025)); for (let i = 0; i < 12; i++) stato(1, .05); misura(); camera(1, 9); lente.scatta(S, fuoco, apre, 0); }, info: () => ({ yT, yP, via: via.length, bordo: bordo.length, tri: R.info.render.triangles })
   };
-  misura(); await R.compileAsync(S, cam); pronto = true; vis = true; if (ridotto) api.disegna(); else R.setAnimationLoop(quadro);
+  misura(); R.setRenderTarget(lente.bersaglio); await R.compileAsync(S, cam); R.setRenderTarget(null); pronto = true; vis = true; if (ridotto) api.disegna(); else R.setAnimationLoop(quadro);
   /* il sito parte con le texture leggere; quelle 4K e 8K arrivano dopo, una alla volta, e le sostituiscono */
   if (HD == '4k') (async () => {
     const respiro = () => new Promise(f => setTimeout(f, 120));

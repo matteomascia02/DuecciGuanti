@@ -44,11 +44,24 @@ filo.style.strokeDasharray = 1000;
 function scorri() {
   const r = film.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
   if (p != scorso) { scorso = p; S?.progress(p); const e = $('.eroe'), o = Math.max(0, 1 - p / .035); e.style.opacity = o; e.style.visibility = o ? 'visible' : 'hidden'; tappe.forEach(t => t.classList.toggle('su', p >= +t.dataset.a && p < +t.dataset.b)); }
-  $('#testa').classList.toggle('chiara', p > .025 && p < .84 || r.bottom < 90); const f = filo.getBoundingClientRect(); filo.style.strokeDashoffset = ridotto ? 0 : 1000 * (1 - Math.min(1, Math.max(0, (innerHeight * .72 - f.top) / f.height)));
+  $('#testa').classList.toggle('chiara', p > .025 && p < .885 || r.bottom < 90); const f = filo.getBoundingClientRect(); filo.style.strokeDashoffset = ridotto ? 0 : 1000 * (1 - Math.min(1, Math.max(0, (innerHeight * .72 - f.top) / f.height)));
 }
 addEventListener('scroll', scorri, { passive: true }); addEventListener('resize', () => { scorri(); S && ridotto && S.disegna(); }); scorri();
+/* apertura: il logo si disegna, si riempie mentre il 3D si carica, poi va al suo posto nella testata */
+const apri = $('#apri'), lettere = $$('#apri path'), html = document.documentElement, nato = performance.now(); let quota = 0, aperto = false;
+html.classList.add('attesa'); if (!location.hash) scrollTo(0, 0);
+const riempi = () => { const s = (performance.now() - nato) / 1000; let n = 0; lettere.forEach((l, i) => { const si = quota * 12.5 >= i + 1 && s > .55 + i * .085; l.classList.toggle('pieno', si); n += si; }); return n == lettere.length; };
+const foto = () => { if (!$('#posa')) $('#scena').insertAdjacentHTML('beforebegin', '<picture id="posa"><source media="(max-aspect-ratio:1/1)" srcset="assets/macchina-telefono.webp"><source media="(max-aspect-ratio:3/2)" srcset="assets/macchina-tavoletta.webp"><img src="assets/macchina-computer.webp" alt=""></picture>'); };
+function scopri() {
+  if (aperto) return; aperto = true; S?.entra(); const m = $('.marchio'), a = m.getBoundingClientRect(), l = $('#testa .logo').getBoundingClientRect(), fila = innerWidth > 860;
+  apri.style.animation = 'none'; html.classList.remove('attesa'); if (fila && !ridotto) $('#testa .logo').style.opacity = 0;
+  apri.classList.add('esce'); if (fila && !ridotto) m.style.transform = `translate(${l.left - a.left}px,${l.top + (l.height - a.height * l.width / a.width) / 2 - a.top}px) scale(${l.width / a.width})`; else { m.style.transform = 'translateY(-24px)'; m.style.opacity = 0; }
+  setTimeout(() => { $('#testa .logo').style.opacity = ''; apri.hidden = true; }, 1080);
+}
+const giro = setInterval(() => { const pieno = riempi(), s = performance.now() - nato; if (pieno && s > 2100) { clearInterval(giro); setTimeout(scopri, 420); } else if (s > 11000 && !S) { clearInterval(giro); foto(); lettere.forEach(l => l.classList.add('pieno')); scopri(); } }, 60); // connessione lenta: si entra comunque, con la foto della macchina
 try {
-  S = await creaScena({ canvas: $('#scena'), base: 'assets/', est: '.json', /* su WordPress: '.glb', più leggero */ ridotto, onProgress: p => { const b = $('#barra'); b.style.scale = `${p} 1`; b.style.opacity = scorso > .01 ? 1 : 0; } });
-  window.duecciScena = S; $('#barra').remove(); $('#scena').classList.add('ok'); $('#posa').classList.add('via'); setTimeout(() => $('#posa').remove(), 1200); $('#carica').textContent = innerWidth > 860 ? 'Scorri per far partire il lavoro' : ''; S.progress(Math.max(0, scorso));
+  S = await creaScena({ canvas: $('#scena'), base: 'assets/', est: '.json', /* su WordPress: '.glb', più leggero */ ridotto, onProgress: p => { quota = Math.max(quota, p * .92); } });
+  window.duecciScena = S; quota = 1; $('#scena').classList.add('ok'); $('#carica').textContent = innerWidth > 860 ? 'Scorri per far partire il lavoro' : ''; S.progress(Math.max(0, scorso));
+  if (aperto) $('#posa')?.classList.add('via');
   new IntersectionObserver(([e]) => S.visibile(e.isIntersecting && !document.hidden)).observe($('.palco')); document.addEventListener('visibilitychange', () => S.visibile(!document.hidden && film.getBoundingClientRect().bottom > 0));
-} catch (err) { console.warn(err); $('#barra').remove(); $('#carica').textContent = 'L’animazione 3D non è disponibile su questo dispositivo.'; }
+} catch (err) { console.warn(err); clearInterval(giro); foto(); lettere.forEach(l => l.classList.add('pieno')); scopri(); $('#carica').textContent = 'L’animazione 3D non è disponibile su questo dispositivo.'; }
